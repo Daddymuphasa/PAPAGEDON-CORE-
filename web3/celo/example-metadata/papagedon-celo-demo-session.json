@@ -1,0 +1,25 @@
+{
+  "name": "PAPAGEDON Celo Creator Session",
+  "description": "A real-time PAPAGEDON audio-reactive experience registered on Celo for creator provenance, remix verification, and mobile-friendly collector access.",
+  "engine": "PAPAGEDON Core",
+  "runtime": "PGX",
+  "presetPack": "SignaturePack",
+  "preset": "12_spectrum_ring",
+  "celoUseCase": {
+    "category": "creator economy",
+    "network": "Celo Sepolia Testnet",
+    "proof": "The metadata hash proves this audiovisual session existed at registration time.",
+    "nextPaymentStep": "Add cUSD or USDC payment rails for creator tips, ticketed live visuals, and licensed preset drops."
+  },
+  "audio": {
+    "source": "demo",
+    "features": ["bass", "mid", "treble", "beat", "energy"]
+  },
+  "artifacts": {
+    "repository": "https://github.com/",
+    "demoVideo": "",
+    "sessionAsset": "",
+    "contractAddress": "",
+    "registrationTransaction": ""
+  }
+}

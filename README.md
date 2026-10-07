@@ -108,6 +108,30 @@ Current verification status:
 
 No CTest tests are currently registered in the build.
 
+## Celo Hackathon Track
+
+The repo now includes a Celo hackathon path under:
+
+```text
+web3/celo
+```
+
+This track keeps PAPAGEDON's real-time C++ PGX renderer off-chain and uses Celo
+as the verification layer for creator provenance, session metadata, and future
+creator payments.
+
+Start with:
+
+```text
+docs/celo-hackathon.md
+```
+
+Core Celo artifacts:
+
+- `web3/celo/contracts/PapagedonCeloExperienceRegistry.sol`
+- `web3/celo/celo-sepolia.json`
+- `web3/celo/example-metadata/papagedon-celo-demo-session.json`
+
 ## Next Technical Priorities
 
 1. Add real audio textures:

@@ -1,0 +1,9 @@
+{
+  "network": "Celo Sepolia Testnet",
+  "chainId": 11142220,
+  "chainIdHex": "0xaa044c",
+  "rpcUrl": "https://forno.celo-sepolia.celo-testnet.org",
+  "explorerUrl": "https://celo-sepolia.blockscout.com",
+  "faucetUrl": "https://faucet.celo.org/celo-sepolia",
+  "nativeGasToken": "CELO"
+}
