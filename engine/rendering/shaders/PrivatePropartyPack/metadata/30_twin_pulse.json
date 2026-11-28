@@ -1,0 +1,18 @@
+{
+  "id": "twin-pulse",
+  "index": 30,
+  "name": "Twin Pulse",
+  "shader": "shaders/30_twin_pulse.frag",
+  "description": "Two pulses travelling toward each other.",
+  "mood": [
+    "minimal",
+    "aggressive"
+  ],
+  "recommendedBpmRange": [
+    118,
+    162
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 29,
+  "energyLevel": "peak"
+}

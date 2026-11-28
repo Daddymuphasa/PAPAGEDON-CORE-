@@ -1,0 +1,18 @@
+{
+  "id": "brackets",
+  "index": 16,
+  "name": "Brackets",
+  "shader": "shaders/16_brackets.frag",
+  "description": "Four corner brackets. They tighten when energy rises.",
+  "mood": [
+    "minimal",
+    "cinematic"
+  ],
+  "recommendedBpmRange": [
+    100,
+    145
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 15,
+  "energyLevel": "medium"
+}

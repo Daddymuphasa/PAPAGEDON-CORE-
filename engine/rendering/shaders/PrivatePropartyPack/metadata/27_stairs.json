@@ -1,0 +1,18 @@
+{
+  "id": "stairs",
+  "index": 27,
+  "name": "Stairs",
+  "shader": "shaders/27_stairs.frag",
+  "description": "A staircase of bars climbing with the beat phase.",
+  "mood": [
+    "minimal",
+    "cinematic"
+  ],
+  "recommendedBpmRange": [
+    104,
+    148
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 26,
+  "energyLevel": "medium"
+}

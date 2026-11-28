@@ -1,0 +1,18 @@
+{
+  "id": "tick-rings",
+  "index": 24,
+  "name": "Tick Rings",
+  "shader": "shaders/24_tick_rings.frag",
+  "description": "Three thin rings, ticks brighter on the beat.",
+  "mood": [
+    "minimal",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    102,
+    146
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 23,
+  "energyLevel": "medium"
+}
