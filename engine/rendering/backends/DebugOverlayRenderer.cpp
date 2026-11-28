@@ -291,7 +291,7 @@ void DebugOverlayRenderer::RenderMenu(int windowWidth, int windowHeight, float a
         {"   T / T T   TRANCE / toggle title", false},
         {"   B / B B   BADMAN / toggle title", false},
         {"   D / D D   DEV3PACK / toggle title", false},
-        {"   J         PRIVATE PRO-PARTY / exit", false},
+        {"   J / J J   PRO-PARTY exit / title", false},
         {"   F1 - F7   cyber / techno / industrial /", false},
         {"             rave / aurora / nebula / matrix", false},
         {"   F10       FX on/off  (glow / bloom)", false},

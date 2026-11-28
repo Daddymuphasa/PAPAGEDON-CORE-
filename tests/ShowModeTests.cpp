@@ -24,6 +24,15 @@ int main() {
     Require(tap.Press(1.35), "double tap was not detected");
     Require(!tap.Press(2.0), "double tap latch did not reset");
     Require(!tap.Press(2.6), "slow taps were treated as double");
+    DeferredTap deferred;
+    Require(deferred.Advance(1.0, true) == DeferredTap::Kind::None, "first J press committed early");
+    Require(deferred.Advance(1.20, false) == DeferredTap::Kind::None, "title toggle window expired early");
+    Require(deferred.Advance(1.35, true) == DeferredTap::Kind::Double, "double tap did not toggle");
+    Require(deferred.Advance(2.0, true) == DeferredTap::Kind::None, "single press armed as a double");
+    Require(deferred.Advance(2.41, false) == DeferredTap::Kind::Single, "single press did not leave after the window");
+    Require(deferred.Advance(3.0, true) == DeferredTap::Kind::None, "exit latch did not reset");
+    deferred.Cancel();
+    Require(deferred.Advance(3.50, false) == DeferredTap::Kind::None, "cancelled press still left the mode");
     audio::InputLatency latency;
     latency.Update({.periodMs=4.0f, .jitterMs=0.4f, .ageMs=2.0f, .observations=128}, 48000.0f, 0.016f);
     Require(latency.EstimatedMs() > 15.0f && latency.EstimatedMs() < 18.0f,
