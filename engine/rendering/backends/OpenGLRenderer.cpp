@@ -1781,16 +1781,9 @@ void OpenGLRenderer::Render(
             const float bpmAlpha = 1.0f - std::exp(-deltaTime * 0.3f);
             implementation_->smoothBpm += (signals.bpm - implementation_->smoothBpm) * bpmAlpha;
         }
-        const double since  = currentTime - implementation_->lastSwitchTime;
-        const bool   drop   = (signals.energy - implementation_->energyBaseline) > 0.28f && signals.energy > 0.45f;
-        const bool gentle = implementation_->section == ShowMode::Trance;
-        const double dwell = gentle ? 18.0 + (1.0 - implementation_->energyBaseline) * 8.0
-                                    : 7.0 + (1.0 - implementation_->energyBaseline) * 5.0;
-        const bool phraseBeat = signals.beat && !implementation_->prevBeat;
-        if (phraseBeat) ++implementation_->phraseBeats;
-        const bool phraseBoundary = phraseBeat && implementation_->phraseBeats % (gentle ? 16 : 8) == 0;
-        const bool timeUp = since > dwell && (phraseBoundary || since > dwell + (gentle ? 6.0 : 3.0));
-        if (!implementation_->transitioning && since > (gentle ? 14.0 : 4.0) && ((!gentle && drop) || timeUp)) {
+        const double since = currentTime - implementation_->lastSwitchTime;
+        // kVisualizerHoldSeconds is the only gate. A drop or a beat cannot cut early.
+        if (!implementation_->transitioning && since >= kVisualizerHoldSeconds) {
             const int count = 1 + static_cast<int>(implementation_->shaderLib.size());
             if (count > 1 && !implementation_->shaderMeta.empty()) {
                 const float bpm    = implementation_->smoothBpm;
@@ -1850,7 +1843,6 @@ void OpenGLRenderer::Render(
             }
             implementation_->lastSwitchTime = currentTime;
         }
-        implementation_->prevBeat = signals.beat;
     }
 
     // ── Fullscreen shader pass (with dramatic FBO crossfade transitions) ──
