@@ -845,6 +845,7 @@ public:
     bool showDev3packWordmark = false;
     double dev3packWordmarkStart = 0.0;
     bool propartyKeyWasPressed = false;
+    DeferredTap propartyTap;
     bool pendingPropartyEnter = false;
     bool pendingPropartyExit = false;
     bool showPropartyWordmark = false;
@@ -2250,6 +2251,7 @@ bool OpenGLRenderer::EndFrame() {
             implementation_->pendingBadmanRequest = false;
             implementation_->pendingDev3packRequest = false;
             implementation_->pendingPropartyEnter = false;
+            implementation_->propartyTap.Cancel();
             implementation_->sectionRequested = implementation_->section != ShowMode::Trance;
             implementation_->autoShader = true;
         }
@@ -2268,6 +2270,7 @@ bool OpenGLRenderer::EndFrame() {
             implementation_->pendingTranceRequest = false;
             implementation_->pendingDev3packRequest = false;
             implementation_->pendingPropartyEnter = false;
+            implementation_->propartyTap.Cancel();
             implementation_->sectionRequested = implementation_->section != ShowMode::Badman;
             implementation_->autoShader = true;
         }
@@ -2286,24 +2289,38 @@ bool OpenGLRenderer::EndFrame() {
             implementation_->pendingTranceRequest = false;
             implementation_->pendingBadmanRequest = false;
             implementation_->pendingPropartyEnter = false;
+            implementation_->propartyTap.Cancel();
             implementation_->sectionRequested = implementation_->section != ShowMode::Dev3pack;
             implementation_->autoShader = true;
         }
     }
     implementation_->dev3packKeyWasPressed = dev3packIsPressed;
 
-    // 'J' enters PRIVATE PRO-PARTY. Pressing it again leaves the section.
+    // 'J' enters PRIVATE PRO-PARTY immediately. While that section is current,
+    // a single press leaves only after the double-tap window, and a second
+    // press inside the window toggles the title without leaving.
     const bool propartyIsPressed =
         glfwGetKey(implementation_->window, GLFW_KEY_J) == GLFW_PRESS;
-    if (propartyIsPressed && !implementation_->propartyKeyWasPressed) {
-        if (implementation_->section == ShowMode::Proparty) {
+    const bool propartyRising = propartyIsPressed && !implementation_->propartyKeyWasPressed;
+    if (implementation_->section == ShowMode::Proparty) {
+        const DeferredTap::Kind tap =
+            implementation_->propartyTap.Advance(glfwGetTime(), propartyRising);
+        if (tap == DeferredTap::Kind::Double) {
+            implementation_->showPropartyWordmark = !implementation_->showPropartyWordmark;
+            implementation_->pendingPropartyExit = false;
+            std::fprintf(stderr, "[Show] PRIVATE PRO-PARTY title: %s\n",
+                         implementation_->showPropartyWordmark ? "on" : "off");
+        } else if (tap == DeferredTap::Kind::Single) {
             implementation_->pendingPropartyExit = true;
             implementation_->pendingPropartyEnter = false;
             implementation_->sectionRequested = true;
             implementation_->autoShader = false;
             implementation_->showPropartyWordmark = false;
             std::fprintf(stderr, "[Show] PRIVATE PRO-PARTY: off\n");
-        } else {
+        }
+    } else {
+        implementation_->propartyTap.Cancel();
+        if (propartyRising) {
             implementation_->pendingPropartyEnter = true;
             implementation_->pendingPropartyExit = false;
             implementation_->pendingTranceRequest = false;

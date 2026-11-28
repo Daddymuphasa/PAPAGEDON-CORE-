@@ -116,8 +116,10 @@ Press **J** for the underground-rave section. It loads
 `themes/private-proparty.json` (acid green on black) and shows only the ten
 shaders in `engine/rendering/shaders/PrivatePropartyPack/`. Auto-shader stays
 on and picks among those ten from the music. The title card reads
-PRIVATE PRO-PARTY, centred, with no subtitle. Press **J** again to leave, or
-press **T**, **B**, or **D** to switch into another section.
+PRIVATE PRO-PARTY, centred, with no subtitle. Press **J** once to leave
+(the exit waits 400 ms, so a double tap is not an exit). Double-tap **J**
+to hide or show that title without leaving the section. **T**, **B**, and
+**D** leave by opening another section.
 
 Auto-shader and Auto-VJ hold each visualizer for 20 seconds
 (`kVisualizerHoldSeconds` in `engine/experience/ShowMode.h`). A drop or a beat
@@ -130,7 +132,7 @@ random along with the rest of the library. A locked section does not show them.
 | Key | Action |
 |-----|--------|
 | D / D D | DEV3PACK section / toggle title |
-| J | PRIVATE PRO-PARTY section / leave it |
+| J / J J | PRIVATE PRO-PARTY enter or leave / toggle title |
 | T / T T | TRANCE section / toggle title |
 | B / B B | BADMAN section / toggle title |
 | P | Cycle feedback-memory presets |
