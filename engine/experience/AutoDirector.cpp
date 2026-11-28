@@ -44,11 +44,6 @@ constexpr std::array<PresetProfile, 12> kProfiles{{
     {PresetId::Tunnel,    2,  0.4f, 0.2f, 0.85f},  // warp tunnel — bass-driven rush
 }};
 
-// ── Timing (seconds) ────────────────────────────────────────────────────
-constexpr float kMinDwell   = 6.0F;
-constexpr float kMaxDwell   = 14.0F;
-constexpr float kDropCutMin = 3.0F;
-
 } // namespace
 
 std::uint32_t AutoDirector::NextRandom() noexcept {
@@ -119,21 +114,13 @@ PresetId AutoDirector::Update(const ExperienceGraphOutput& e, const float dt) no
     energyEnv_ += (e.energy - energyEnv_) * alpha;
     dwell_     += dt;
 
-    const bool dropEdge = (e.event == ExperienceEvent::Drop &&
-                           lastEvent_ != ExperienceEvent::Drop);
     lastEvent_ = e.event;
 
     const int tier = TierFor(energyEnv_, e.state);
 
-    bool switchNow = false;
-    const bool gentle = mode_ == ShowMode::Trance;
-    if (!gentle && dropEdge && dwell_ >= kDropCutMin) {
-        switchNow = true;
-    } else if (dwell_ >= kMinDwell && tier != currentTier_) {
-        switchNow = true;
-    } else if (dwell_ >= (gentle ? 24.0F : kMaxDwell)) {
-        switchNow = true;
-    }
+    // Hold the current look for the full interval. A drop or a tier change
+    // does not cut in early.
+    const bool switchNow = dwell_ >= static_cast<float>(kVisualizerHoldSeconds);
 
     if (switchNow) {
         currentTier_ = tier;
