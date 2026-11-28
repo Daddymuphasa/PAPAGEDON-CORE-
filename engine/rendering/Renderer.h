@@ -45,6 +45,8 @@ public:
     [[nodiscard]] int ConsumeThemeRequest() noexcept;
     [[nodiscard]] bool ConsumeTranceRequest() noexcept;
     [[nodiscard]] bool ConsumeBadmanRequest() noexcept;
+    [[nodiscard]] bool ConsumeDev3packRequest() noexcept;
+    [[nodiscard]] bool ConsumeMemoryPresetRequest() noexcept;
     [[nodiscard]] bool ConsumeInputSwitchRequest() noexcept;
 
     /// True once per Space press (play/pause). See IRenderer.

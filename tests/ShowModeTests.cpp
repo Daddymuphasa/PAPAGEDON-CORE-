@@ -42,10 +42,23 @@ int main() {
     Require(first.waveform.back() > 0.7f, "waveform history was Hann-windowed instead of raw PCM");
     Require(!SceneAllowed(ShowMode::Trance, ShowMode::Badman), "TRANCE admitted a party scene");
     Require(!SceneAllowed(ShowMode::Badman, ShowMode::Trance), "Badman admitted a TRANCE scene");
+    Require(!SceneAllowed(ShowMode::Dev3pack, ShowMode::Trance), "DEV3PACK admitted a TRANCE scene");
+    Require(!SceneAllowed(ShowMode::Trance, ShowMode::Dev3pack), "TRANCE admitted a DEV3PACK scene");
+    Require(SceneAllowed(ShowMode::Dev3pack, ShowMode::Dev3pack), "DEV3PACK hid its own scenes");
     Require(SceneAllowed(ShowMode::Open, ShowMode::Badman), "Open mode lost library access");
+    Require(SceneAllowed(ShowMode::Open, ShowMode::Dev3pack), "Open mode lost the DEV3PACK pack");
+    Require(GetPreset(PresetId::Aurora).pgx.feedback.dropClear == 0.0f,
+            "existing presets gained drop-clear");
+    Require(GetPreset(PresetId::TrailHold).pgx.feedback.dropClear > 0.8f,
+            "Trail Hold does not clear on a drop");
+    Require(GetPreset(PresetId::BuildZoom).pgx.feedback.buildTighten > 0.04f,
+            "Build Zoom does not tighten");
+    Require(GetPreset(PresetId::MemoryWarp).pgx.feedback.warp > 0.5f,
+            "Memory Warp lost its warp");
     visual::ThemeManager themes;
     Require(themes.SetTheme("trance"), "TRANCE fallback missing");
     Require(themes.SetTheme("badman"), "Badman fallback missing");
+    Require(themes.SetTheme("dev3pack"), "DEV3PACK fallback missing");
     Require(themes.LoadTheme("engine/rendering/shaders/TranceExperiencePack/trance-theme.json"), "TRANCE JSON failed");
     Require(themes.CurrentTheme().motion < 0.65f, "TRANCE motion settings were ignored");
 

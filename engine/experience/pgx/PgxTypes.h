@@ -23,6 +23,14 @@ struct FeedbackSettings final {
 
     /// Extra feedback displacement on beat pulses.
     float beatWarp = 0.0F;
+
+    /// How hard a high-energy drop erases the previous frame.
+    /// 0 leaves decay untouched, so existing presets keep their look.
+    float dropClear = 0.0F;
+
+    /// Extra zoom added as energy climbs through a build.
+    /// 0 leaves zoom untouched.
+    float buildTighten = 0.0F;
 };
 
 enum class WaveformMode : int {

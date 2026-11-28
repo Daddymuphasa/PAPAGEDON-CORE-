@@ -38,6 +38,8 @@ public:
     [[nodiscard]] int ConsumeThemeRequest() noexcept override;
     [[nodiscard]] bool ConsumeTranceRequest() noexcept override;
     [[nodiscard]] bool ConsumeBadmanRequest() noexcept override;
+    [[nodiscard]] bool ConsumeDev3packRequest() noexcept override;
+    [[nodiscard]] bool ConsumeMemoryPresetRequest() noexcept override;
     [[nodiscard]] bool ConsumeInputSwitchRequest() noexcept override;
     [[nodiscard]] bool ConsumePlayPauseToggle() noexcept override;
     [[nodiscard]] bool ConsumeReloadRequest() noexcept override;

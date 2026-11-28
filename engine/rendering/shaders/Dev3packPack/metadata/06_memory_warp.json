@@ -1,0 +1,12 @@
+{
+  "id": "memory-warp",
+  "index": 6,
+  "name": "Memory Warp",
+  "shader": "shaders/06_memory_warp.frag",
+  "description": "Sparse warped filaments on a near-black field. Most of the frame stays dark so the PGX feedback buffer, not this pass, is the picture.",
+  "mood": ["hypnotic", "dark"],
+  "recommendedBpmRange": [96, 140],
+  "recommendedTheme": "dev3pack",
+  "composition": 5,
+  "energyLevel": "low"
+}

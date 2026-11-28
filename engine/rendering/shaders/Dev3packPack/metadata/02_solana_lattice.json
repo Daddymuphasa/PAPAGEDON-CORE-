@@ -1,0 +1,12 @@
+{
+  "id": "solana-lattice",
+  "index": 2,
+  "name": "Solana Lattice",
+  "shader": "shaders/02_solana_lattice.frag",
+  "description": "Green and purple lattice. The grid steps with uEvolutionPhase, which the DEV3PACK section advances once per beat.",
+  "mood": ["hypnotic"],
+  "recommendedBpmRange": [118, 150],
+  "recommendedTheme": "dev3pack",
+  "composition": 1,
+  "energyLevel": "high"
+}

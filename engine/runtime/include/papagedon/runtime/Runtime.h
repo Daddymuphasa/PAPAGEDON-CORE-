@@ -81,6 +81,12 @@ private:
     // manual F-key press hands control back to the operator.
     bool autoMode_ = false;
 
+    // Feedback-memory presets.  While the DEV3PACK theme is current and the
+    // operator has not locked a preset with P, the runtime picks Trail Hold,
+    // Build Zoom, or Memory Warp from the live experience.
+    bool memoryLock_ = false;
+    int  memoryIndex_ = 2;
+
     // Optional demo mode: when PAPAGEDON_DEMO_CYCLE is set to a positive number
     // of seconds, the runtime advances to the next preset on that interval.
     // Off by default (zero), so normal runs are unaffected.

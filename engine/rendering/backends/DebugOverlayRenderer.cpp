@@ -290,12 +290,14 @@ void DebugOverlayRenderer::RenderMenu(int windowWidth, int windowHeight, float a
         {" COLOUR", true},
         {"   T / T T   TRANCE / toggle title", false},
         {"   B / B B   BADMAN / toggle title", false},
+        {"   D / D D   DEV3PACK / toggle title", false},
         {"   F1 - F7   cyber / techno / industrial /", false},
         {"             rave / aurora / nebula / matrix", false},
         {"   F10       FX on/off  (glow / bloom)", false},
         {"", false},
         {" SHOW", true},
         {"   A         auto-VJ presets", false},
+        {"   P         feedback memory presets", false},
         {"   F9        demo / presentation mode", false},
         {"   F11       fullscreen", false},
         {"   F12       debug overlay", false},
@@ -441,6 +443,31 @@ void DebugOverlayRenderer::RenderBadmanWordmark(
     RenderBannerText("AMAPIANO AFTER PARTY", (w - subtitleWidth) * 0.5F, y,
                      subScale, windowWidth, windowHeight,
                      1.0F, 0.82F, 0.72F, alpha * breath * 0.9F);
+}
+
+void DebugOverlayRenderer::RenderDev3packWordmark(
+    int windowWidth, int windowHeight, float time, float alpha) {
+    if (!initialized_ || alpha <= 0.0F) {
+        return;
+    }
+    const float w = static_cast<float>(windowWidth);
+    const float h = static_cast<float>(windowHeight);
+    const float scale = std::max(4.2F, w / 240.0F);
+    const float subScale = std::max(2.0F, w / 460.0F);
+    const float width = 8.0F * 8.0F * scale;
+    const float subWidth = 20.0F * 8.0F * subScale;
+    const float x = (w - width) * 0.5F;
+    const float y = h * 0.50F + std::sin(time * 0.9F) * (h * 0.006F);
+    const float breath = 0.78F + 0.18F * std::sin(time * 0.7F);
+    RenderBannerText("DEV3PACK", x, y + 8.0F * scale, scale * 1.02F,
+                     windowWidth, windowHeight, 0.10F, 0.85F, 0.55F,
+                     alpha * breath * 0.28F);
+    RenderBannerText("DEV3PACK", x, y + 8.0F * scale, scale,
+                     windowWidth, windowHeight, 0.55F, 0.95F, 0.78F,
+                     alpha * breath);
+    RenderBannerText("SOLANA BUILD STATION", (w - subWidth) * 0.5F, y,
+                     subScale, windowWidth, windowHeight,
+                     0.62F, 0.45F, 1.0F, alpha * breath * 0.9F);
 }
 
 void DebugOverlayRenderer::RenderToast(const char* text, int windowWidth, int windowHeight) {
