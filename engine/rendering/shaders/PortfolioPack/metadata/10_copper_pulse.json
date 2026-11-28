@@ -1,0 +1,19 @@
+{
+  "id": "copper-pulse",
+  "index": 10,
+  "name": "Copper Pulse",
+  "shader": "shaders/10_copper_pulse.frag",
+  "description": "Chevron copper rings. A pulse walks the chevron on each beat.",
+  "mood": [
+    "cinematic",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    102,
+    142
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 19,
+  "energyLevel": "medium",
+  "source": "lib/vision/visualizers/packs.js (copper-pulse)"
+}

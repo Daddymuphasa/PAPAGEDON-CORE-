@@ -1,0 +1,19 @@
+{
+  "id": "aurora-ribbons",
+  "index": 13,
+  "name": "Aurora Ribbons",
+  "shader": "shaders/13_aurora_ribbons.frag",
+  "description": "Vertical ribbons drifting like the Aurora Ribbons sculptural mode.",
+  "mood": [
+    "atmospheric",
+    "cinematic"
+  ],
+  "recommendedBpmRange": [
+    88,
+    124
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 22,
+  "energyLevel": "low",
+  "source": "lib/vision/visualizers/sculptural-modes.js ribbonMode"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "globe-wire",
+  "index": 2,
+  "name": "Globe Wire",
+  "shader": "shaders/02_globe_wire.frag",
+  "description": "A wireframe globe. Latitude and longitude glow, and the sphere swells on the kick.",
+  "mood": [
+    "cinematic",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    108,
+    146
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 1,
+  "energyLevel": "high"
+}

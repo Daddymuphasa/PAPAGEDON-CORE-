@@ -1,0 +1,18 @@
+{
+  "id": "floor-grid",
+  "index": 1,
+  "name": "Floor Grid",
+  "shader": "shaders/01_floor_grid.frag",
+  "description": "Perspective floor grid. The horizon lifts with bass and the grid scrolls one step per beat.",
+  "mood": [
+    "atmospheric",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    100,
+    140
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 0,
+  "energyLevel": "medium"
+}

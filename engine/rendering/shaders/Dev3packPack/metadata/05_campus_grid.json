@@ -1,0 +1,12 @@
+{
+  "id": "campus-grid",
+  "index": 5,
+  "name": "Campus Grid",
+  "shader": "shaders/05_campus_grid.frag",
+  "description": "A floor of build-station booths rushing to the horizon. Bass lifts the columns. Treble flickers the windows.",
+  "mood": ["atmospheric", "dark"],
+  "recommendedBpmRange": [108, 136],
+  "recommendedTheme": "dev3pack",
+  "composition": 4,
+  "energyLevel": "medium"
+}

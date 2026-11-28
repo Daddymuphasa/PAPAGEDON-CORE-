@@ -1,0 +1,19 @@
+{
+  "id": "pulsar-core",
+  "index": 19,
+  "name": "Pulsar Core",
+  "shader": "shaders/19_pulsar_core.frag",
+  "description": "A faceted core, three rings and a fan of rays, the Pulsar Core mode.",
+  "mood": [
+    "aggressive",
+    "cinematic"
+  ],
+  "recommendedBpmRange": [
+    120,
+    160
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 28,
+  "energyLevel": "peak",
+  "source": "lib/vision/visualizers/sculptural-modes.js pulsarMode"
+}

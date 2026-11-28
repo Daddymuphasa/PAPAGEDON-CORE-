@@ -1,0 +1,34 @@
+{
+  "pack": "DEV3PACK Show Pack",
+  "volume": 1,
+  "version": "1.0.0",
+  "author": "PAPAGEDON",
+  "description": "Six branded fragment shaders for the DEV3PACK show: a build-station hall, a BPM-locked Solana lattice, a drop laser canopy, and three companion looks. Green and purple, built for the live show.",
+  "theme": "dev3pack-theme.json",
+  "recommendedTheme": "dev3pack",
+  "artDirection": {
+    "primary": "#14F195",
+    "secondary": "#9945FF",
+    "accent": "#80ECFF",
+    "highlight": "#E8FFF6",
+    "shadow": "#07010F",
+    "mood": ["cinematic", "hypnotic", "aggressive", "atmospheric"]
+  },
+  "shaderStage": "fragment",
+  "glslVersion": "330 core",
+  "vertexStage": "engine fullscreen-triangle (gl_VertexID -> vUV)",
+  "uniforms": [
+    "uTime", "uResolution", "uEvolutionPhase",
+    "uBass", "uMid", "uTreble", "uBeat", "uEnergy", "uIntensity",
+    "uPrimaryColour", "uSecondaryColour", "uAccentColour", "uBackground"
+  ],
+  "notes": "Uses only uniforms ShaderManager already uploads. In the DEV3PACK section, uEvolutionPhase advances one unit per beat so the lattice can lock to BPM. A shader that fails to compile is skipped.",
+  "shaders": [
+    { "index": 1, "id": "build-station", "name": "Build Station", "shader": "shaders/01_build_station.frag", "metadata": "metadata/01_build_station.json", "energyLevel": "medium" },
+    { "index": 2, "id": "solana-lattice", "name": "Solana Lattice", "shader": "shaders/02_solana_lattice.frag", "metadata": "metadata/02_solana_lattice.json", "energyLevel": "high" },
+    { "index": 3, "id": "laser-canopy", "name": "Laser Canopy", "shader": "shaders/03_laser_canopy.frag", "metadata": "metadata/03_laser_canopy.json", "energyLevel": "peak" },
+    { "index": 4, "id": "proof-ring", "name": "Proof Ring", "shader": "shaders/04_proof_ring.frag", "metadata": "metadata/04_proof_ring.json", "energyLevel": "high" },
+    { "index": 5, "id": "campus-grid", "name": "Campus Grid", "shader": "shaders/05_campus_grid.frag", "metadata": "metadata/05_campus_grid.json", "energyLevel": "medium" },
+    { "index": 6, "id": "memory-warp", "name": "Memory Warp", "shader": "shaders/06_memory_warp.frag", "metadata": "metadata/06_memory_warp.json", "energyLevel": "low" }
+  ]
+}

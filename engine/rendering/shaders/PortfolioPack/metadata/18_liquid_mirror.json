@@ -1,0 +1,19 @@
+{
+  "id": "liquid-mirror",
+  "index": 18,
+  "name": "Liquid Mirror",
+  "shader": "shaders/18_liquid_mirror.frag",
+  "description": "A rippling metal plane with a faint wire grid, the Liquid Mirror mode.",
+  "mood": [
+    "atmospheric",
+    "luxury"
+  ],
+  "recommendedBpmRange": [
+    86,
+    124
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 27,
+  "energyLevel": "low",
+  "source": "lib/vision/visualizers/sculptural-modes.js liquidMode"
+}

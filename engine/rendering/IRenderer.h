@@ -68,6 +68,18 @@ public:
     /// True once per B press — select the lively Badman/Amapiano section.
     [[nodiscard]] virtual bool ConsumeBadmanRequest() noexcept = 0;
 
+    /// True once per D press — select the DEV3PACK show section.
+    [[nodiscard]] virtual bool ConsumeDev3packRequest() noexcept = 0;
+
+    /// True once when J enters PRIVATE PRO-PARTY.
+    [[nodiscard]] virtual bool ConsumePropartyEnter() noexcept = 0;
+
+    /// True once when J leaves PRIVATE PRO-PARTY.
+    [[nodiscard]] virtual bool ConsumePropartyExit() noexcept = 0;
+
+    /// True once per P press — cycle the feedback-memory presets.
+    [[nodiscard]] virtual bool ConsumeMemoryPresetRequest() noexcept = 0;
+
     /// True once per I press — cycle to the next live audio device.
     [[nodiscard]] virtual bool ConsumeInputSwitchRequest() noexcept = 0;
 

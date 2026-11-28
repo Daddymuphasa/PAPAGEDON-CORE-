@@ -1,0 +1,19 @@
+{
+  "id": "obsidian-bloom",
+  "index": 3,
+  "name": "Obsidian Bloom",
+  "shader": "shaders/03_obsidian_bloom.frag",
+  "description": "Spiral hex blooms. Cones rise out of dark plates the way Obsidian Bloom lifts.",
+  "mood": [
+    "cinematic",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    90,
+    128
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 12,
+  "energyLevel": "low",
+  "source": "lib/vision/visualizers/packs.js (obsidian-bloom)"
+}

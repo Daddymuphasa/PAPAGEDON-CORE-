@@ -1,0 +1,19 @@
+{
+  "id": "orbit-forge",
+  "index": 12,
+  "name": "Orbit Forge",
+  "shader": "shaders/12_orbit_forge.frag",
+  "description": "Blocks chasing three orbits. Speed follows energy, as Orbit Forge does.",
+  "mood": [
+    "hypnotic",
+    "minimal"
+  ],
+  "recommendedBpmRange": [
+    108,
+    150
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 21,
+  "energyLevel": "high",
+  "source": "lib/vision/visualizers/sculptural-modes.js orbitMode"
+}

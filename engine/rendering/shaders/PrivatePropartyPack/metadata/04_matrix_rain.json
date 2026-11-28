@@ -1,0 +1,18 @@
+{
+  "id": "matrix-rain",
+  "index": 4,
+  "name": "Matrix Rain",
+  "shader": "shaders/04_matrix_rain.frag",
+  "description": "Classic green code rain. Heads flare on the beat and columns fall faster as energy rises.",
+  "mood": [
+    "hypnotic",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    100,
+    145
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 3,
+  "energyLevel": "high"
+}

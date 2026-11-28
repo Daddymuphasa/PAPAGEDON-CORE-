@@ -1,0 +1,16 @@
+{
+  "id": "dev3pack",
+  "name": "DEV3PACK",
+  "palette": {
+    "primary": "#14F195",
+    "secondary": "#9945FF",
+    "accent": "#80ECFF",
+    "background": "#07010F"
+  },
+  "glow": 0.55,
+  "bloom": 0.62,
+  "motion": 1.15,
+  "noise": 0.04,
+  "distortion": 1.05,
+  "transitionSpeed": 8
+}

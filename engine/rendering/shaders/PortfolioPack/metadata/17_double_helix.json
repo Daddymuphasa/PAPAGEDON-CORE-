@@ -1,0 +1,19 @@
+{
+  "id": "double-helix",
+  "index": 17,
+  "name": "Double Helix",
+  "shader": "shaders/17_double_helix.frag",
+  "description": "Two helices winding down the frame. Bass spreads them, treble brightens the rungs.",
+  "mood": [
+    "hypnotic",
+    "atmospheric"
+  ],
+  "recommendedBpmRange": [
+    100,
+    140
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 26,
+  "energyLevel": "medium",
+  "source": "lib/vision/visualizers/sculptural-modes.js helixMode"
+}

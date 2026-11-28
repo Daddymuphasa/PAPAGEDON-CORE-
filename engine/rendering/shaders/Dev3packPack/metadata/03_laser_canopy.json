@@ -1,0 +1,12 @@
+{
+  "id": "laser-canopy",
+  "index": 3,
+  "name": "Laser Canopy",
+  "shader": "shaders/03_laser_canopy.frag",
+  "description": "A thin fan during the build. When energy peaks the beams multiply into a full canopy. The auto-shader director prefers this scene on a drop.",
+  "mood": ["aggressive"],
+  "recommendedBpmRange": [124, 160],
+  "recommendedTheme": "dev3pack",
+  "composition": 2,
+  "energyLevel": "peak"
+}

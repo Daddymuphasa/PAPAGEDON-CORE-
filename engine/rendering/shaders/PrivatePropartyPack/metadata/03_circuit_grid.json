@@ -1,0 +1,18 @@
+{
+  "id": "circuit-grid",
+  "index": 3,
+  "name": "Circuit Grid",
+  "shader": "shaders/03_circuit_grid.frag",
+  "description": "An orthogonal circuit grid. Traces wake with energy and a packet runs the beat.",
+  "mood": [
+    "dark",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    112,
+    150
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 2,
+  "energyLevel": "medium"
+}

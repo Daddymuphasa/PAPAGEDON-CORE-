@@ -1,0 +1,18 @@
+{
+  "id": "scratch-panels",
+  "index": 10,
+  "name": "Scratch Panels",
+  "shader": "shaders/10_scratch_panels.frag",
+  "description": "Data panels under scratched brush strokes. Bar readouts jump with energy.",
+  "mood": [
+    "cinematic",
+    "aggressive"
+  ],
+  "recommendedBpmRange": [
+    108,
+    148
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 9,
+  "energyLevel": "medium"
+}

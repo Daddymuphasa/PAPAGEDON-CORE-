@@ -295,6 +295,7 @@ void Runtime::Update(const FrameDuration deltaTime) noexcept {
     if (renderer_.ConsumeTranceRequest()) {
         if (themeManager_.SetTheme("trance")) {
             autoMode_ = true;
+            memoryLock_ = false;
             autoDirector_.SetMode(ShowMode::Trance);
             logger_.INFO("Theme: " + themeManager_.CurrentTheme().name + ".");
         }
@@ -303,12 +304,63 @@ void Runtime::Update(const FrameDuration deltaTime) noexcept {
     if (renderer_.ConsumeBadmanRequest()) {
         if (themeManager_.SetTheme("badman")) {
             autoMode_ = true;
+            memoryLock_ = false;
             autoDirector_.SetMode(ShowMode::Badman);
             logger_.INFO("Theme: " + themeManager_.CurrentTheme().name +
                          " (Amapiano after party).");
         } else {
             logger_.INFO("Badman theme is unavailable; keeping the current palette.");
         }
+    }
+
+    if (renderer_.ConsumeDev3packRequest()) {
+        memoryLock_ = false;
+        if (themeManager_.SetTheme("dev3pack")) {
+            autoMode_ = true;
+            autoDirector_.SetMode(ShowMode::Dev3pack);
+            logger_.INFO("Theme: " + themeManager_.CurrentTheme().name +
+                         " (build station).");
+        } else {
+            logger_.INFO("DEV3PACK theme is unavailable; keeping the current palette.");
+        }
+    }
+
+    if (renderer_.ConsumePropartyExit()) {
+        const std::string back = propartyReturnTheme_.empty()
+            ? std::string("cyberpunk") : propartyReturnTheme_;
+        propartyReturnTheme_.clear();
+        if (themeManager_.SetTheme(back)) {
+            autoDirector_.SetMode(ShowModeForTheme(themeManager_.CurrentId()));
+            logger_.INFO("Left PRIVATE PRO-PARTY.");
+        }
+    }
+
+    if (renderer_.ConsumePropartyEnter()) {
+        if (themeManager_.CurrentId() != "private-proparty") {
+            propartyReturnTheme_ = themeManager_.CurrentId();
+        }
+        memoryLock_ = false;
+        if (themeManager_.SetTheme("private-proparty")) {
+            autoMode_ = true;
+            autoDirector_.SetMode(ShowMode::Proparty);
+            logger_.INFO("Theme: " + themeManager_.CurrentTheme().name + ".");
+        } else {
+            logger_.INFO("PRIVATE PRO-PARTY theme is unavailable; keeping the current palette.");
+        }
+    }
+
+    if (renderer_.ConsumeMemoryPresetRequest()) {
+        static constexpr PresetId kMemoryPresets[] = {
+            PresetId::TrailHold,
+            PresetId::BuildZoom,
+            PresetId::MemoryWarp,
+        };
+        autoMode_ = false;
+        memoryLock_ = true;
+        memoryIndex_ = (memoryIndex_ + 1) % 3;
+        presetManager_.SetPreset(kMemoryPresets[memoryIndex_]);
+        logger_.INFO(std::string("Feedback memory: ") +
+                     presetManager_.CurrentPreset().name + ".");
     }
 
     if (renderer_.ConsumeInputSwitchRequest()) {
@@ -401,6 +453,9 @@ void Runtime::Update(const FrameDuration deltaTime) noexcept {
     // A: toggle Auto-VJ (automatic preset/form selection).
     if (renderer_.ConsumeAutoToggle()) {
         autoMode_ = !autoMode_;
+        if (autoMode_) {
+            memoryLock_ = false;
+        }
         logger_.INFO(autoMode_ ? "Auto-VJ enabled." : "Auto-VJ disabled.");
     }
 
@@ -492,6 +547,17 @@ void Runtime::Update(const FrameDuration deltaTime) noexcept {
     if (autoMode_) {
         presetManager_.SetPreset(
             autoDirector_.Update(graphOutput, static_cast<float>(deltaTime.count())));
+    }
+
+    // DEV3PACK keeps the previous frame as the material.  Phrase state picks
+    // the feedback preset unless the operator locked one with P.
+    if (!memoryLock_ && themeManager_.CurrentId() == "dev3pack") {
+        const PresetId memory =
+            (graphOutput.event == ExperienceEvent::Drop ||
+             graphOutput.state == ExperienceState::Drop) ? PresetId::TrailHold
+            : graphOutput.state == ExperienceState::BuildUp ? PresetId::BuildZoom
+            : PresetId::MemoryWarp;
+        presetManager_.SetPreset(memory);
     }
 
     // ── 4. SceneDNA ───────────────────────────────────────────────────────────

@@ -1,0 +1,19 @@
+{
+  "id": "gilded-reactor",
+  "index": 6,
+  "name": "Gilded Reactor",
+  "shader": "shaders/06_gilded_reactor.frag",
+  "description": "Concentric gold reactor rings on a dark green well. Rings kick outward on the beat.",
+  "mood": [
+    "cinematic",
+    "luxury"
+  ],
+  "recommendedBpmRange": [
+    104,
+    140
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 15,
+  "energyLevel": "high",
+  "source": "lib/vision/visualizers/packs.js (gilded-reactor)"
+}

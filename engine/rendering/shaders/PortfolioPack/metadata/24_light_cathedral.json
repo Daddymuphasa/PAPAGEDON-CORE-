@@ -1,0 +1,19 @@
+{
+  "id": "light-cathedral",
+  "index": 24,
+  "name": "Light Cathedral",
+  "shader": "shaders/24_light_cathedral.frag",
+  "description": "A nave of columns and volumetric shafts, with a rose window, the Light Cathedral scene.",
+  "mood": [
+    "cinematic",
+    "luxury"
+  ],
+  "recommendedBpmRange": [
+    80,
+    120
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 33,
+  "energyLevel": "low",
+  "source": "lib/vision/visualizers/immersive3d.ts lightCathedral"
+}

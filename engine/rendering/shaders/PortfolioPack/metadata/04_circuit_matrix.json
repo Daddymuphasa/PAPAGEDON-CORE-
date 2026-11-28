@@ -1,0 +1,19 @@
+{
+  "id": "circuit-matrix",
+  "index": 4,
+  "name": "Circuit Matrix",
+  "shader": "shaders/04_circuit_matrix.frag",
+  "description": "Diamond-distance circuit rings on a hex floor, the Circuit Matrix underglow.",
+  "mood": [
+    "hypnotic",
+    "minimal"
+  ],
+  "recommendedBpmRange": [
+    108,
+    146
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 13,
+  "energyLevel": "high",
+  "source": "lib/vision/visualizers/packs.js (circuit-matrix)"
+}

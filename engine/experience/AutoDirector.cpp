@@ -22,6 +22,8 @@ struct PresetProfile {
     float    warmth;      // preferred mood match
 };
 
+// Memory presets (Trail Hold, Build Zoom, Memory Warp) are intentionally absent.
+// Adding them here would change Trance and Badman auto-VJ selection.
 constexpr std::array<PresetProfile, 12> kProfiles{{
     // Calm tier — ambient, flowing, introspective
     {PresetId::Aurora,    0,  0.1f, 0.0f, 0.30f},  // curtains — warm, slow

@@ -1,0 +1,19 @@
+{
+  "id": "prism-shards",
+  "index": 9,
+  "name": "Prism Shards",
+  "shader": "shaders/09_prism_shards.frag",
+  "description": "Triangular prism shards. Each cell is a wedge with a small tetra glint.",
+  "mood": [
+    "aggressive",
+    "cinematic"
+  ],
+  "recommendedBpmRange": [
+    112,
+    152
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 18,
+  "energyLevel": "high",
+  "source": "lib/vision/visualizers/packs.js (prism-shards)"
+}

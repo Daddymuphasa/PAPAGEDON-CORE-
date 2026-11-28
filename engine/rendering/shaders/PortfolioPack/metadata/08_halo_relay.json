@@ -1,0 +1,19 @@
+{
+  "id": "halo-relay",
+  "index": 8,
+  "name": "Halo Relay",
+  "shader": "shaders/08_halo_relay.frag",
+  "description": "Cross-shaped halo relays. Rings sit on a plus-sign distance field, cyan on slate.",
+  "mood": [
+    "minimal",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    110,
+    148
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 17,
+  "energyLevel": "medium",
+  "source": "lib/vision/visualizers/packs.js (halo-relay)"
+}

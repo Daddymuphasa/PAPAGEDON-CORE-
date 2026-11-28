@@ -1,0 +1,19 @@
+{
+  "id": "emerald-flux",
+  "index": 7,
+  "name": "Emerald Flux",
+  "shader": "shaders/07_emerald_flux.frag",
+  "description": "A tide of emerald cones. Vertical bands rise and fall with bass, matching Emerald Flux.",
+  "mood": [
+    "atmospheric",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    98,
+    136
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 16,
+  "energyLevel": "medium",
+  "source": "lib/vision/visualizers/packs.js (emerald-flux)"
+}

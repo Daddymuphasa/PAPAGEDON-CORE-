@@ -1,0 +1,18 @@
+{
+  "id": "halftone-panels",
+  "index": 8,
+  "name": "Halftone Panels",
+  "shader": "shaders/08_halftone_panels.frag",
+  "description": "Glitch panels filled with halftone dots. Dot size follows bass and mid.",
+  "mood": [
+    "aggressive",
+    "minimal"
+  ],
+  "recommendedBpmRange": [
+    116,
+    158
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 7,
+  "energyLevel": "peak"
+}

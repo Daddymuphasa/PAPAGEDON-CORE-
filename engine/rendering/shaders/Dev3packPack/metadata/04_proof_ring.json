@@ -1,0 +1,12 @@
+{
+  "id": "proof-ring",
+  "index": 4,
+  "name": "Proof Ring",
+  "shader": "shaders/04_proof_ring.frag",
+  "description": "Concentric seal rings and tick marks, expanding once per beat. A commit-stamp for the drop.",
+  "mood": ["cinematic", "minimal"],
+  "recommendedBpmRange": [112, 146],
+  "recommendedTheme": "dev3pack",
+  "composition": 3,
+  "energyLevel": "high"
+}

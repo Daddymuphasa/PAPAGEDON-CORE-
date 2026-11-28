@@ -1,0 +1,19 @@
+{
+  "id": "electric-nexus",
+  "index": 5,
+  "name": "Electric Nexus",
+  "shader": "shaders/05_electric_nexus.frag",
+  "description": "Sparse junctions joined by thin links. A beat surge runs the network, as in electric-network.js.",
+  "mood": [
+    "aggressive",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    118,
+    160
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 14,
+  "energyLevel": "peak",
+  "source": "lib/vision/visualizers/packs.js (electric-nexus) + electric-network.js"
+}
