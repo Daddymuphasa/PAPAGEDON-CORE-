@@ -476,23 +476,22 @@ void DebugOverlayRenderer::RenderPropartyWordmark(
     if (!initialized_ || alpha <= 0.0F) {
         return;
     }
+    (void)time;
     const float w = static_cast<float>(windowWidth);
     const float h = static_cast<float>(windowHeight);
-    const float scale = std::max(3.2F, w / 420.0F);
-    const float subScale = std::max(2.0F, w / 520.0F);
-    const float width = 18.0F * 8.0F * scale;
-    const float subWidth = 20.0F * 8.0F * subScale;
-    const float y = h * 0.62F + std::sin(time * 0.8F) * (h * 0.004F);
-    const float breath = 0.78F + 0.18F * std::sin(time * 0.65F);
-    RenderBannerText("PRIVATE PRO-PARTY", (w - width) * 0.5F, y + 10.0F * scale,
-                     scale * 1.02F, windowWidth, windowHeight,
-                     0.45F, 0.85F, 0.12F, alpha * breath * 0.30F);
-    RenderBannerText("PRIVATE PRO-PARTY", (w - width) * 0.5F, y + 10.0F * scale,
-                     scale, windowWidth, windowHeight,
-                     0.78F, 1.0F, 0.35F, alpha * breath);
-    RenderBannerText("SAME VIBE. NEW DATE.", (w - subWidth) * 0.5F, y,
-                     subScale, windowWidth, windowHeight,
-                     0.90F, 1.0F, 0.78F, alpha * breath * 0.9F);
+    // "PRIVATE PRO-PARTY" is 18 glyphs of the 8x8 banner font. Fit the line
+    // to the frame, then sit the glyph box on the exact centre.
+    constexpr float kChars = 18.0F;
+    constexpr float kGlyph = 8.0F;
+    const float scale = std::max(1.0F, std::min(w / (kChars * kGlyph * 1.35F),
+                                                 h / (kGlyph * 6.0F)));
+    const float textW = kChars * kGlyph * scale;
+    const float textH = kGlyph * scale;
+    const float x = (w - textW) * 0.5F;
+    const float y = (h - textH) * 0.5F;
+    RenderBannerText("PRIVATE PRO-PARTY", x, y, scale,
+                     windowWidth, windowHeight,
+                     0.78F, 1.0F, 0.35F, alpha);
 }
 
 void DebugOverlayRenderer::RenderToast(const char* text, int windowWidth, int windowHeight) {

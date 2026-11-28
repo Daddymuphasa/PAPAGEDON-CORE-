@@ -23,8 +23,8 @@ namespace papagedon {
 //   - No look-ahead and no per-track state. A live set has no known structure,
 //     length or beat map, so every decision is made from the current signal and
 //     a short rolling energy envelope only.
-//   - Stable under a continuous stream: a minimum dwell time stops the visual
-//     from flickering, while drops still cut instantly for impact.
+//   - Stable under a continuous stream: kVisualizerHoldSeconds is the minimum
+//     time a look stays up. Drops and beats do not cut before that.
 //
 // Real-time safe: only integer/float state, no heap allocations.
 // ──────────────────────────────────────────────────────────────────────────────

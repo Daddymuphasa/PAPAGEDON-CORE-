@@ -116,8 +116,12 @@ Press **J** for the underground-rave section. It loads
 `themes/private-proparty.json` (acid green on black) and shows only the ten
 shaders in `engine/rendering/shaders/PrivatePropartyPack/`. Auto-shader stays
 on and picks among those ten from the music. The title card reads
-PRIVATE PRO-PARTY. Press **J** again to leave, or press **T**, **B**, or **D**
-to switch into another section.
+PRIVATE PRO-PARTY, centred, with no subtitle. Press **J** again to leave, or
+press **T**, **B**, or **D** to switch into another section.
+
+Auto-shader and Auto-VJ hold each visualizer for 20 seconds
+(`kVisualizerHoldSeconds` in `engine/experience/ShowMode.h`). A drop or a beat
+does not cut before that, in this section or in **V**, **D**, **T**, and **B**.
 
 Shaders from `engine/rendering/shaders/PortfolioPack/` stay in the open
 library. With no section locked, **V** (auto-shader) can land on them at
