@@ -1,0 +1,12 @@
+{
+  "id": "build-station",
+  "index": 1,
+  "name": "Build Station",
+  "shader": "shaders/01_build_station.frag",
+  "description": "A hackathon hall. The far wall is a grid of screens, and more of them light as energy rises. Beats sweep a row.",
+  "mood": ["cinematic", "atmospheric"],
+  "recommendedBpmRange": [110, 140],
+  "recommendedTheme": "dev3pack",
+  "composition": 0,
+  "energyLevel": "medium"
+}

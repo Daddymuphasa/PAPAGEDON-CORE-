@@ -1,0 +1,19 @@
+{
+  "id": "resonant-sphere",
+  "index": 11,
+  "name": "Resonant Sphere",
+  "shader": "shaders/11_resonant_sphere.frag",
+  "description": "A faceted sphere breathing with bass, the Resonant Sphere sculptural mode.",
+  "mood": [
+    "cinematic",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    90,
+    130
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 20,
+  "energyLevel": "low",
+  "source": "lib/vision/visualizers/sculptural-modes.js sphereMode"
+}

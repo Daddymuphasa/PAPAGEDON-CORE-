@@ -839,6 +839,18 @@ public:
     bool pendingBadmanRequest = false;
     bool showBadmanWordmark = false;
     double badmanWordmarkStart = 0.0;
+    bool dev3packKeyWasPressed = false;
+    DoubleTap dev3packTap;
+    bool pendingDev3packRequest = false;
+    bool showDev3packWordmark = false;
+    double dev3packWordmarkStart = 0.0;
+    bool propartyKeyWasPressed = false;
+    bool pendingPropartyEnter = false;
+    bool pendingPropartyExit = false;
+    bool showPropartyWordmark = false;
+    double propartyWordmarkStart = 0.0;
+    bool memoryKeyWasPressed = false;
+    bool pendingMemoryPreset = false;
 
     bool inputKeyWasPressed = false;
     bool pendingInputSwitch = false;
@@ -1047,6 +1059,8 @@ bool OpenGLRenderer::Initialize() {
                     const auto packName = packDir.filename().string();
                     meta.section = packName == "TranceExperiencePack" ? ShowMode::Trance
                                  : packName == "BadmanExperiencePack" ? ShowMode::Badman
+                                 : packName == "Dev3packPack" ? ShowMode::Dev3pack
+                                 : packName == "PrivatePropartyPack" ? ShowMode::Proparty
                                  : ShowMode::Open;
                     const auto metaPath = packDir / "metadata" / (stem + ".json");
                     if (std::ifstream mf(metaPath, std::ios::binary); mf) {
@@ -1490,15 +1504,36 @@ void OpenGLRenderer::ActivateSection(const ShowMode mode) {
     impl.sectionRequested = false;
     impl.showTranceWordmark = mode == ShowMode::Trance;
     impl.showBadmanWordmark = mode == ShowMode::Badman;
+    impl.showDev3packWordmark = mode == ShowMode::Dev3pack;
+    impl.showPropartyWordmark = mode == ShowMode::Proparty;
     if (mode == ShowMode::Open) return;
 
     impl.autoShader = true;
     impl.introActive = false;
-    impl.tranceWordmarkStart = impl.badmanWordmarkStart = glfwGetTime();
-    impl.lastSwitchTime = glfwGetTime();
+    const double now = glfwGetTime();
+    impl.tranceWordmarkStart = impl.badmanWordmarkStart = impl.dev3packWordmarkStart = now;
+    impl.propartyWordmarkStart = now;
+    impl.lastSwitchTime = now;
     impl.phraseBeats = 0;
     impl.pgxFeedbackPrimed = false;
-    const char* opening = mode == ShowMode::Trance ? "moonlit-velvet" : "rave-grid";
+
+    const char* opening = "rave-grid";
+    const char* toast = "BADMAN / AMAPIANO - automatic scenes";
+    const char* label = "BADMAN";
+    if (mode == ShowMode::Trance) {
+        opening = "moonlit-velvet";
+        toast = "TRANCE - automatic scenes";
+        label = "TRANCE";
+    } else if (mode == ShowMode::Dev3pack) {
+        opening = "build-station";
+        toast = "DEV3PACK - automatic scenes";
+        label = "DEV3PACK";
+    } else if (mode == ShowMode::Proparty) {
+        opening = "floor-grid";
+        toast = "PRIVATE PRO-PARTY - automatic scenes";
+        label = "PRIVATE PRO-PARTY";
+    }
+
     int target = 0;
     for (std::size_t i = 0; i < impl.shaderMeta.size(); ++i) {
         const auto& meta = impl.shaderMeta[i];
@@ -1507,10 +1542,9 @@ void OpenGLRenderer::ActivateSection(const ShowMode mode) {
         if (meta.id == opening) { target = static_cast<int>(i + 1); break; }
     }
     BeginShaderTransition(target);
-    impl.toastText = mode == ShowMode::Trance ? "TRANCE - automatic scenes" : "BADMAN / AMAPIANO - automatic scenes";
-    impl.toastUntil = glfwGetTime() + 3.0;
-    std::fprintf(stderr, "[Show] Mode: %s; auto scenes enabled\n",
-                 mode == ShowMode::Trance ? "TRANCE" : "BADMAN");
+    impl.toastText = toast;
+    impl.toastUntil = now + 3.0;
+    std::fprintf(stderr, "[Show] Mode: %s; auto scenes enabled\n", label);
 }
 
 void OpenGLRenderer::BeginFrame() {
@@ -1685,8 +1719,15 @@ void OpenGLRenderer::Render(
     float& localPhase = implementation_->activeShader > 0
         ? implementation_->shaderMeta[implementation_->activeShader - 1].phase
         : implementation_->presetPhases[presetIndex];
-    localPhase += deltaTime * (mode == ShowMode::Trance ? 0.35f :
-        0.55f + smoothed.energy * 1.6f + smoothed.bass * 0.8f + smoothed.beat * 2.0f);
+    if (mode == ShowMode::Dev3pack || mode == ShowMode::Proparty) {
+        // One phase unit per beat, so pack shaders can lock motion to BPM
+        // through the existing uEvolutionPhase uniform.
+        const float bpm = signals.bpm > 40.0f ? signals.bpm : 128.0f;
+        localPhase += deltaTime * (bpm / 60.0f);
+    } else {
+        localPhase += deltaTime * (mode == ShowMode::Trance ? 0.35f :
+            0.55f + smoothed.energy * 1.6f + smoothed.bass * 0.8f + smoothed.beat * 2.0f);
+    }
     implementation_->pgxPhase = localPhase;
     implementation_->pgxSeed = 17.0f + 37.0f * static_cast<float>(implementation_->activeShader > 0
         ? implementation_->activeShader : presetIndex);
@@ -1987,12 +2028,30 @@ void OpenGLRenderer::Render(
         if (implementation_->pgxLocResolution >= 0)
             glUniform2f(implementation_->pgxLocResolution,
                         static_cast<float>(width), static_cast<float>(height));
+        float feedbackDecay = implementation_->pgxFeedbackPrimed ?
+            std::min(smoothed.feedbackDecay, implementation_->transitioning ? 0.65f : 0.985f) : 0.0f;
+        float feedbackZoom = smoothed.feedbackZoom;
+        // dropClear / buildTighten default to 0, so existing presets upload
+        // the same decay and zoom they always have.
+        const float dropClear = preset.pgx.feedback.dropClear;
+        const float buildTighten = preset.pgx.feedback.buildTighten;
+        if (dropClear > 0.0f || buildTighten > 0.0f) {
+            const float dropAmount = std::max(
+                smoothed.beat * std::clamp((smoothed.energy - 0.45f) / 0.35f, 0.0f, 1.0f),
+                std::clamp((smoothed.energy - 0.70f) / 0.25f, 0.0f, 1.0f));
+            if (dropClear > 0.0f) {
+                feedbackDecay *= (1.0f - dropClear * dropAmount);
+            }
+            if (buildTighten > 0.0f) {
+                const float build = std::clamp((smoothed.energy - 0.25f) / 0.45f, 0.0f, 1.0f)
+                    * (1.0f - dropAmount);
+                feedbackZoom += buildTighten * build;
+            }
+        }
         if (implementation_->pgxLocDecay >= 0)
-            glUniform1f(implementation_->pgxLocDecay,
-                        implementation_->pgxFeedbackPrimed ?
-                            std::min(smoothed.feedbackDecay, implementation_->transitioning ? 0.65f : 0.985f) : 0.0f);
+            glUniform1f(implementation_->pgxLocDecay, feedbackDecay);
         if (implementation_->pgxLocZoom >= 0)
-            glUniform1f(implementation_->pgxLocZoom, smoothed.feedbackZoom);
+            glUniform1f(implementation_->pgxLocZoom, feedbackZoom);
         if (implementation_->pgxLocRotation >= 0)
             glUniform1f(implementation_->pgxLocRotation, smoothed.feedbackRotation);
         if (implementation_->pgxLocWarp >= 0)
@@ -2148,6 +2207,16 @@ void OpenGLRenderer::Render(
             width, height,
             static_cast<float>(currentTime - implementation_->badmanWordmarkStart), 1.0f);
     }
+    if (implementation_->showDev3packWordmark) {
+        implementation_->debugOverlay.RenderDev3packWordmark(
+            width, height,
+            static_cast<float>(currentTime - implementation_->dev3packWordmarkStart), 1.0f);
+    }
+    if (implementation_->showPropartyWordmark) {
+        implementation_->debugOverlay.RenderPropartyWordmark(
+            width, height,
+            static_cast<float>(currentTime - implementation_->propartyWordmarkStart), 1.0f);
+    }
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
@@ -2187,6 +2256,8 @@ bool OpenGLRenderer::EndFrame() {
         } else {
             implementation_->pendingTranceRequest = true;
             implementation_->pendingBadmanRequest = false;
+            implementation_->pendingDev3packRequest = false;
+            implementation_->pendingPropartyEnter = false;
             implementation_->sectionRequested = implementation_->section != ShowMode::Trance;
             implementation_->autoShader = true;
         }
@@ -2203,11 +2274,62 @@ bool OpenGLRenderer::EndFrame() {
         } else {
             implementation_->pendingBadmanRequest = true;
             implementation_->pendingTranceRequest = false;
+            implementation_->pendingDev3packRequest = false;
+            implementation_->pendingPropartyEnter = false;
             implementation_->sectionRequested = implementation_->section != ShowMode::Badman;
             implementation_->autoShader = true;
         }
     }
     implementation_->badmanKeyWasPressed = badmanIsPressed;
+
+    // 'D' selects the DEV3PACK show.  A second tap toggles the title.
+    const bool dev3packIsPressed =
+        glfwGetKey(implementation_->window, GLFW_KEY_D) == GLFW_PRESS;
+    if (dev3packIsPressed && !implementation_->dev3packKeyWasPressed) {
+        if (implementation_->dev3packTap.Press(glfwGetTime()) && implementation_->section == ShowMode::Dev3pack) {
+            implementation_->showDev3packWordmark = !implementation_->showDev3packWordmark;
+            std::fprintf(stderr, "[Show] DEV3PACK title: %s\n", implementation_->showDev3packWordmark ? "on" : "off");
+        } else {
+            implementation_->pendingDev3packRequest = true;
+            implementation_->pendingTranceRequest = false;
+            implementation_->pendingBadmanRequest = false;
+            implementation_->pendingPropartyEnter = false;
+            implementation_->sectionRequested = implementation_->section != ShowMode::Dev3pack;
+            implementation_->autoShader = true;
+        }
+    }
+    implementation_->dev3packKeyWasPressed = dev3packIsPressed;
+
+    // 'J' enters PRIVATE PRO-PARTY. Pressing it again leaves the section.
+    const bool propartyIsPressed =
+        glfwGetKey(implementation_->window, GLFW_KEY_J) == GLFW_PRESS;
+    if (propartyIsPressed && !implementation_->propartyKeyWasPressed) {
+        if (implementation_->section == ShowMode::Proparty) {
+            implementation_->pendingPropartyExit = true;
+            implementation_->pendingPropartyEnter = false;
+            implementation_->sectionRequested = true;
+            implementation_->autoShader = false;
+            implementation_->showPropartyWordmark = false;
+            std::fprintf(stderr, "[Show] PRIVATE PRO-PARTY: off\n");
+        } else {
+            implementation_->pendingPropartyEnter = true;
+            implementation_->pendingPropartyExit = false;
+            implementation_->pendingTranceRequest = false;
+            implementation_->pendingBadmanRequest = false;
+            implementation_->pendingDev3packRequest = false;
+            implementation_->sectionRequested = true;
+            implementation_->autoShader = true;
+        }
+    }
+    implementation_->propartyKeyWasPressed = propartyIsPressed;
+
+    // 'P' cycles the feedback-memory presets and leaves Auto-VJ.
+    const bool memoryIsPressed =
+        glfwGetKey(implementation_->window, GLFW_KEY_P) == GLFW_PRESS;
+    if (memoryIsPressed && !implementation_->memoryKeyWasPressed) {
+        implementation_->pendingMemoryPreset = true;
+    }
+    implementation_->memoryKeyWasPressed = memoryIsPressed;
 
     const bool inputIsPressed =
         glfwGetKey(implementation_->window, GLFW_KEY_I) == GLFW_PRESS;
@@ -2395,6 +2517,42 @@ bool OpenGLRenderer::ConsumeBadmanRequest() noexcept {
     }
     const bool requested = implementation_->pendingBadmanRequest;
     implementation_->pendingBadmanRequest = false;
+    return requested;
+}
+
+bool OpenGLRenderer::ConsumeDev3packRequest() noexcept {
+    if (!implementation_) {
+        return false;
+    }
+    const bool requested = implementation_->pendingDev3packRequest;
+    implementation_->pendingDev3packRequest = false;
+    return requested;
+}
+
+bool OpenGLRenderer::ConsumePropartyEnter() noexcept {
+    if (!implementation_) {
+        return false;
+    }
+    const bool requested = implementation_->pendingPropartyEnter;
+    implementation_->pendingPropartyEnter = false;
+    return requested;
+}
+
+bool OpenGLRenderer::ConsumePropartyExit() noexcept {
+    if (!implementation_) {
+        return false;
+    }
+    const bool requested = implementation_->pendingPropartyExit;
+    implementation_->pendingPropartyExit = false;
+    return requested;
+}
+
+bool OpenGLRenderer::ConsumeMemoryPresetRequest() noexcept {
+    if (!implementation_) {
+        return false;
+    }
+    const bool requested = implementation_->pendingMemoryPreset;
+    implementation_->pendingMemoryPreset = false;
     return requested;
 }
 

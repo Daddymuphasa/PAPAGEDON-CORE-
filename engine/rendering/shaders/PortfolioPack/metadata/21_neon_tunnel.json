@@ -1,0 +1,19 @@
+{
+  "id": "neon-tunnel",
+  "index": 21,
+  "name": "Neon Tunnel",
+  "shader": "shaders/21_neon_tunnel.frag",
+  "description": "A fly-through of neon rings and wall streaks, the Neon Tunnel 3D scene.",
+  "mood": [
+    "aggressive",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    124,
+    168
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 30,
+  "energyLevel": "peak",
+  "source": "lib/vision/visualizers/immersive3d.ts neonTunnel"
+}

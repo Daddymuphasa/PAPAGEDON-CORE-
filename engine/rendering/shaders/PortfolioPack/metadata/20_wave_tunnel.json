@@ -1,0 +1,19 @@
+{
+  "id": "wave-tunnel",
+  "index": 20,
+  "name": "Wave Tunnel",
+  "shader": "shaders/20_wave_tunnel.frag",
+  "description": "Rings rushing forward, coloured in the four Wave Tunnel hues.",
+  "mood": [
+    "hypnotic",
+    "atmospheric"
+  ],
+  "recommendedBpmRange": [
+    108,
+    150
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 29,
+  "energyLevel": "high",
+  "source": "lib/vision/visualizers/sculptural-modes.js tunnelMode"
+}

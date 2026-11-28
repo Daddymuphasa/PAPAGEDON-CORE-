@@ -1,0 +1,93 @@
+{
+  "pack": "PRIVATE PRO-PARTY",
+  "volume": 1,
+  "version": "1.0.0",
+  "author": "PAPAGEDON",
+  "description": "Ten acid-green fragment shaders for the PRIVATE PRO-PARTY underground rave: three grids, three matrix rains, and four on-theme looks.",
+  "recommendedTheme": "private-proparty",
+  "artDirection": {
+    "primary": "#B6FF3C",
+    "secondary": "#163000",
+    "accent": "#E8FFC8",
+    "shadow": "#050805",
+    "mood": [
+      "dark",
+      "hypnotic",
+      "aggressive",
+      "atmospheric"
+    ]
+  },
+  "glslVersion": "330 core",
+  "shaders": [
+    {
+      "index": 1,
+      "id": "floor-grid",
+      "name": "Floor Grid",
+      "shader": "shaders/01_floor_grid.frag",
+      "energyLevel": "medium"
+    },
+    {
+      "index": 2,
+      "id": "globe-wire",
+      "name": "Globe Wire",
+      "shader": "shaders/02_globe_wire.frag",
+      "energyLevel": "high"
+    },
+    {
+      "index": 3,
+      "id": "circuit-grid",
+      "name": "Circuit Grid",
+      "shader": "shaders/03_circuit_grid.frag",
+      "energyLevel": "medium"
+    },
+    {
+      "index": 4,
+      "id": "matrix-rain",
+      "name": "Matrix Rain",
+      "shader": "shaders/04_matrix_rain.frag",
+      "energyLevel": "high"
+    },
+    {
+      "index": 5,
+      "id": "matrix-hex",
+      "name": "Matrix Hex",
+      "shader": "shaders/05_matrix_hex.frag",
+      "energyLevel": "medium"
+    },
+    {
+      "index": 6,
+      "id": "matrix-glitch",
+      "name": "Matrix Glitch",
+      "shader": "shaders/06_matrix_glitch.frag",
+      "energyLevel": "peak"
+    },
+    {
+      "index": 7,
+      "id": "trace-pulse",
+      "name": "Trace Pulse",
+      "shader": "shaders/07_trace_pulse.frag",
+      "energyLevel": "high"
+    },
+    {
+      "index": 8,
+      "id": "halftone-panels",
+      "name": "Halftone Panels",
+      "shader": "shaders/08_halftone_panels.frag",
+      "energyLevel": "peak"
+    },
+    {
+      "index": 9,
+      "id": "crt-scan",
+      "name": "CRT Scan",
+      "shader": "shaders/09_crt_scan.frag",
+      "energyLevel": "low"
+    },
+    {
+      "index": 10,
+      "id": "scratch-panels",
+      "name": "Scratch Panels",
+      "shader": "shaders/10_scratch_panels.frag",
+      "energyLevel": "medium"
+    }
+  ]
+}

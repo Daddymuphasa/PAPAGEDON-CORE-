@@ -1,0 +1,19 @@
+{
+  "id": "spectrum-spires",
+  "index": 14,
+  "name": "Spectrum Spires",
+  "shader": "shaders/14_spectrum_spires.frag",
+  "description": "Columns whose height follows bass, mid and treble, the Spectrum Spires mode.",
+  "mood": [
+    "aggressive",
+    "cinematic"
+  ],
+  "recommendedBpmRange": [
+    112,
+    154
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 23,
+  "energyLevel": "high",
+  "source": "lib/vision/visualizers/sculptural-modes.js spireMode"
+}

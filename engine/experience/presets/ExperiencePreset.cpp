@@ -292,6 +292,76 @@ constexpr std::array<ExperiencePreset, kPresetCount> kPresets = {{
             .waveform = {.mode = pgx::WaveformMode::Ring, .opacity = 0.68F, .thickness = 1.7F, .radius = 0.52F, .bassResponse = 0.62F, .trebleResponse = 0.62F},
         },
     },
+    // ── Trail Hold ────────────────────────────────────────────────────────────
+    // The previous frame is the picture.  Decay stays high through a groove so
+    // strokes leave long trails, then dropClear punches that memory out on a drop.
+    ExperiencePreset{
+        .id               = PresetId::TrailHold,
+        .name             = "Trail Hold",
+        .colorLow         = {0.02F, 0.08F, 0.05F},
+        .colorMid         = {0.08F, 0.95F, 0.58F},
+        .colorHigh        = {0.60F, 0.27F, 1.00F},
+        .background       = {0.02F, 0.00F, 0.05F},
+        .patternMode      = PatternMode::LiquidFlow,
+        .warp             = 0.55F,
+        .detail           = 0.70F,
+        .beatResponse     = 0.85F,
+        .energyMultiplier = 0.85F,
+        .saturationBase   = 0.40F,
+        .saturationScale  = 0.55F,
+        .motionIntensity  = 0.65F,
+        .transitionSpeed  = 4.0F,
+        .pgx = {
+            .feedback = {.decay = 0.975F, .zoom = 1.003F, .rotation = 0.010F, .warp = 0.16F, .beatWarp = 0.06F, .dropClear = 0.94F, .buildTighten = 0.0F},
+            .waveform = {.mode = pgx::WaveformMode::Line, .opacity = 0.18F, .thickness = 1.1F, .radius = 0.40F, .bassResponse = 0.20F, .trebleResponse = 0.30F},
+        },
+    },
+    // ── Build Zoom ────────────────────────────────────────────────────────────
+    // A slow zoom that tightens as energy rises, then eases when the drop hits.
+    ExperiencePreset{
+        .id               = PresetId::BuildZoom,
+        .name             = "Build Zoom",
+        .colorLow         = {0.05F, 0.00F, 0.12F},
+        .colorMid         = {0.45F, 0.10F, 0.95F},
+        .colorHigh        = {0.10F, 0.95F, 0.70F},
+        .background       = {0.01F, 0.00F, 0.04F},
+        .patternMode      = PatternMode::WarpTunnel,
+        .warp             = 0.80F,
+        .detail           = 0.85F,
+        .beatResponse     = 1.05F,
+        .energyMultiplier = 1.05F,
+        .saturationBase   = 0.42F,
+        .saturationScale  = 0.55F,
+        .motionIntensity  = 0.90F,
+        .transitionSpeed  = 3.5F,
+        .pgx = {
+            .feedback = {.decay = 0.955F, .zoom = 1.004F, .rotation = 0.016F, .warp = 0.22F, .beatWarp = 0.10F, .dropClear = 0.55F, .buildTighten = 0.060F},
+            .waveform = {.mode = pgx::WaveformMode::Ring, .opacity = 0.22F, .thickness = 1.4F, .radius = 0.46F, .bassResponse = 0.55F, .trebleResponse = 0.25F},
+        },
+    },
+    // ── Memory Warp ───────────────────────────────────────────────────────────
+    // Heavy warp of the previous frame, with a drop that wipes the smear clean.
+    ExperiencePreset{
+        .id               = PresetId::MemoryWarp,
+        .name             = "Memory Warp",
+        .colorLow         = {0.04F, 0.00F, 0.10F},
+        .colorMid         = {0.20F, 0.90F, 0.55F},
+        .colorHigh        = {0.70F, 0.35F, 1.00F},
+        .background       = {0.015F, 0.00F, 0.04F},
+        .patternMode      = PatternMode::VortexTunnel,
+        .warp             = 1.35F,
+        .detail           = 0.95F,
+        .beatResponse     = 1.15F,
+        .energyMultiplier = 1.00F,
+        .saturationBase   = 0.48F,
+        .saturationScale  = 0.50F,
+        .motionIntensity  = 0.80F,
+        .transitionSpeed  = 4.5F,
+        .pgx = {
+            .feedback = {.decay = 0.968F, .zoom = 1.008F, .rotation = 0.040F, .warp = 0.62F, .beatWarp = 0.22F, .dropClear = 0.88F, .buildTighten = 0.028F},
+            .waveform = {.mode = pgx::WaveformMode::Ribbon, .opacity = 0.20F, .thickness = 1.6F, .radius = 0.44F, .bassResponse = 0.40F, .trebleResponse = 0.45F},
+        },
+    },
 }};
 
 } // namespace

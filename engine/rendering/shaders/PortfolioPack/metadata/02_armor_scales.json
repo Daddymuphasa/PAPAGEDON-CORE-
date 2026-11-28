@@ -1,0 +1,19 @@
+{
+  "id": "armor-scales",
+  "index": 2,
+  "name": "Armor Scales",
+  "shader": "shaders/02_armor_scales.frag",
+  "description": "Faceted scale plates. A six-sided wave tilts each scale, matching Armor Scales.",
+  "mood": [
+    "dark",
+    "cinematic"
+  ],
+  "recommendedBpmRange": [
+    100,
+    140
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 11,
+  "energyLevel": "high",
+  "source": "lib/vision/visualizers/packs.js (armor-scales)"
+}

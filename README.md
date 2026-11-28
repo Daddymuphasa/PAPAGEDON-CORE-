@@ -92,6 +92,59 @@ The default shader now previews PGX waveform intent with line/ribbon/ring-style
 audio-reactive overlays.  This is a temporary preview layer; the long-term path
 is a dedicated waveform/spectrum render pass driven by real audio buffers.
 
+## DEV3PACK show
+
+Press **D** to open the DEV3PACK section. It loads `themes/dev3pack.json`
+(green / purple) and the six shaders in `engine/rendering/shaders/Dev3packPack/`.
+The show starts on Build Station. Auto-shader stays on, and a drop prefers
+Laser Canopy. Press **D** again to hide or show the title.
+
+While that theme is current, the feedback preset follows the phrase unless
+you lock one:
+
+- a drop selects **Trail Hold** (long trails, then the previous frame clears)
+- a build selects **Build Zoom** (the previous frame zooms tighter as energy rises)
+- anything else selects **Memory Warp** (the previous frame is warped)
+
+Press **P** to cycle those three presets yourself and leave Auto-VJ. Press
+**A** to hand presets back to Auto-VJ. Existing packs are unchanged, and the
+new feedback controls stay at zero on every older preset.
+
+## PRIVATE PRO-PARTY
+
+Press **J** for the underground-rave section. It loads
+`themes/private-proparty.json` (acid green on black) and shows only the ten
+shaders in `engine/rendering/shaders/PrivatePropartyPack/`. Auto-shader stays
+on and picks among those ten from the music. The title card reads
+PRIVATE PRO-PARTY. Press **J** again to leave, or press **T**, **B**, or **D**
+to switch into another section.
+
+Shaders from `engine/rendering/shaders/PortfolioPack/` stay in the open
+library. With no section locked, **V** (auto-shader) can land on them at
+random along with the rest of the library. A locked section does not show them.
+
+| Key | Action |
+|-----|--------|
+| D / D D | DEV3PACK section / toggle title |
+| J | PRIVATE PRO-PARTY section / leave it |
+| T / T T | TRANCE section / toggle title |
+| B / B B | BADMAN section / toggle title |
+| P | Cycle feedback-memory presets |
+| [ ] | Previous / next shader |
+| V | Auto-shader |
+| A | Auto-VJ |
+| F1–F7 | Theme slots |
+| F8 | Reload shaders and theme |
+| F9 | Demo mode |
+| F10 | FX |
+| F11 | Fullscreen |
+| F12 | Debug overlay |
+| H | Show or hide this list |
+| M | Input meter |
+| I | Cycle audio input |
+| Space | Play / pause |
+| Esc | Quit |
+
 ## Build
 
 From the repository root:

@@ -83,6 +83,22 @@ bool Renderer::ConsumeBadmanRequest() noexcept {
     return backend_ != nullptr && backend_->ConsumeBadmanRequest();
 }
 
+bool Renderer::ConsumeDev3packRequest() noexcept {
+    return backend_ != nullptr && backend_->ConsumeDev3packRequest();
+}
+
+bool Renderer::ConsumePropartyEnter() noexcept {
+    return backend_ != nullptr && backend_->ConsumePropartyEnter();
+}
+
+bool Renderer::ConsumePropartyExit() noexcept {
+    return backend_ != nullptr && backend_->ConsumePropartyExit();
+}
+
+bool Renderer::ConsumeMemoryPresetRequest() noexcept {
+    return backend_ != nullptr && backend_->ConsumeMemoryPresetRequest();
+}
+
 bool Renderer::ConsumeInputSwitchRequest() noexcept {
     return backend_ != nullptr && backend_->ConsumeInputSwitchRequest();
 }

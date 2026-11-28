@@ -136,6 +136,24 @@ void ThemeManager::RegisterBuiltins() {
         t.noise = 0.06F; t.distortion = 1.1F; t.transitionSpeed = 5.0F;
         add(std::move(t));
     }
+    {
+        Theme t;
+        t.id = "dev3pack"; t.name = "DEV3PACK";
+        t.palette.primary = Rgb(0x14F195); t.palette.secondary = Rgb(0x9945FF);
+        t.palette.accent = Rgb(0x80ECFF); t.palette.background = Rgb(0x07010F);
+        t.glow = 0.55F; t.bloom = 0.62F; t.motion = 1.15F;
+        t.noise = 0.04F; t.distortion = 1.05F; t.transitionSpeed = 8.0F;
+        add(std::move(t));
+    }
+    {
+        Theme t;
+        t.id = "private-proparty"; t.name = "PRIVATE PRO-PARTY";
+        t.palette.primary = Rgb(0xB6FF3C); t.palette.secondary = Rgb(0x163000);
+        t.palette.accent = Rgb(0xE8FFC8); t.palette.background = Rgb(0x050805);
+        t.glow = 0.70F; t.bloom = 0.55F; t.motion = 1.10F;
+        t.noise = 0.22F; t.distortion = 0.90F; t.transitionSpeed = 8.0F;
+        add(std::move(t));
+    }
     currentIndex_ = 0; // Cyberpunk
 }
 

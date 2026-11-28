@@ -46,10 +46,16 @@ enum class PresetId : std::size_t {
     Lattice,
     Shockwave,
     Spectrum,
+    // Feedback-memory presets.  Kept off the AutoDirector profile table so
+    // Trance and Badman selection is unchanged.  The runtime engages them
+    // for the DEV3PACK show and the P key.
+    TrailHold,
+    BuildZoom,
+    MemoryWarp,
 };
 
 /// Number of built-in presets.  Kept in sync with PresetId by GetPreset().
-inline constexpr std::size_t kPresetCount = 12;
+inline constexpr std::size_t kPresetCount = 15;
 
 /// Signature visual form a preset renders.  This selects which pattern the
 /// shader generates for the preset; the preset supplies only the choice (data),

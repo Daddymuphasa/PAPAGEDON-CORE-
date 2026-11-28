@@ -1,0 +1,19 @@
+{
+  "id": "stellar-drift",
+  "index": 15,
+  "name": "Stellar Drift",
+  "shader": "shaders/15_stellar_drift.frag",
+  "description": "A four-arm spiral of drifting stars, the Stellar Drift galaxy mode.",
+  "mood": [
+    "hypnotic",
+    "cinematic"
+  ],
+  "recommendedBpmRange": [
+    96,
+    136
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 24,
+  "energyLevel": "medium",
+  "source": "lib/vision/visualizers/sculptural-modes.js galaxyMode"
+}
