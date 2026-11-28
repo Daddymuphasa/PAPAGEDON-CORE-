@@ -1,0 +1,18 @@
+{
+  "id": "columns",
+  "index": 18,
+  "name": "Columns",
+  "shader": "shaders/18_columns.frag",
+  "description": "Wide columns whose fill follows bass, mid and treble.",
+  "mood": [
+    "minimal",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    104,
+    148
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 17,
+  "energyLevel": "medium"
+}

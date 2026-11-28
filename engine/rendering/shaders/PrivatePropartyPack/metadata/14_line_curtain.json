@@ -1,0 +1,18 @@
+{
+  "id": "line-curtain",
+  "index": 14,
+  "name": "Line Curtain",
+  "shader": "shaders/14_line_curtain.frag",
+  "description": "Even vertical lines. Brightness follows treble.",
+  "mood": [
+    "minimal",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    90,
+    140
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 13,
+  "energyLevel": "low"
+}

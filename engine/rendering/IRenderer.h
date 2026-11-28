@@ -68,6 +68,12 @@ public:
     /// True once per B press — select the lively Badman/Amapiano section.
     [[nodiscard]] virtual bool ConsumeBadmanRequest() noexcept = 0;
 
+    /// True once when B enters GENERAL.
+    [[nodiscard]] virtual bool ConsumeGeneralEnter() noexcept = 0;
+
+    /// True once when B leaves GENERAL.
+    [[nodiscard]] virtual bool ConsumeGeneralExit() noexcept = 0;
+
     /// True once per D press — select the DEV3PACK show section.
     [[nodiscard]] virtual bool ConsumeDev3packRequest() noexcept = 0;
 

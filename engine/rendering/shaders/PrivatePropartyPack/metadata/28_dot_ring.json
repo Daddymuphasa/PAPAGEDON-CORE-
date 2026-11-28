@@ -1,0 +1,18 @@
+{
+  "id": "dot-ring",
+  "index": 28,
+  "name": "Dot Ring",
+  "shader": "shaders/28_dot_ring.frag",
+  "description": "Dots evenly spaced on a ring. Every other one answers the beat.",
+  "mood": [
+    "minimal",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    108,
+    150
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 27,
+  "energyLevel": "high"
+}

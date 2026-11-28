@@ -1,0 +1,18 @@
+{
+  "id": "dash-grid",
+  "index": 21,
+  "name": "Dash Grid",
+  "shader": "shaders/21_dash_grid.frag",
+  "description": "A dashed grid. Dashes light along the beat.",
+  "mood": [
+    "minimal",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    96,
+    140
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 20,
+  "energyLevel": "low"
+}

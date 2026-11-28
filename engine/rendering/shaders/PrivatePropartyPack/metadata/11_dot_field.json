@@ -1,0 +1,18 @@
+{
+  "id": "dot-field",
+  "index": 11,
+  "name": "Dot Field",
+  "shader": "shaders/11_dot_field.frag",
+  "description": "A sparse field of dots. Size follows the kick.",
+  "mood": [
+    "minimal",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    96,
+    140
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 10,
+  "energyLevel": "low"
+}

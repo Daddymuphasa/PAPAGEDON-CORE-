@@ -1,0 +1,18 @@
+{
+  "id": "frame-scan",
+  "index": 29,
+  "name": "Frame Scan",
+  "shader": "shaders/29_frame_scan.frag",
+  "description": "A rectangle frame and one scanline moving inside it.",
+  "mood": [
+    "minimal",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    96,
+    140
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 28,
+  "energyLevel": "low"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "scan-bars",
+  "index": 12,
+  "name": "Scan Bars",
+  "shader": "shaders/12_scan_bars.frag",
+  "description": "A few horizontal bars. One bright scan rides the beat.",
+  "mood": [
+    "minimal",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    100,
+    150
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 11,
+  "energyLevel": "medium"
+}

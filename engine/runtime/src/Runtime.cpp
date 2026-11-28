@@ -7,12 +7,54 @@
 
 #include <span>
 #include <algorithm>
+#include <cctype>
 #include <cstddef>
 #include <cstdlib>
 #include <iostream>
 #include <string>
 
 namespace papagedon::runtime {
+
+namespace {
+
+std::string LowerCopy(std::string text) {
+    for (char& ch : text) {
+        ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+    }
+    return text;
+}
+
+// Lower rank is a better AUX match. 100 means the name is not an input we want.
+int AuxCaptureRank(const std::string& name) {
+    const std::string n = LowerCopy(name);
+    if (n.find("line in") != std::string::npos ||
+        n.find("line-in") != std::string::npos ||
+        n.find("line input") != std::string::npos) return 0;
+    if (n.find("aux") != std::string::npos) return 1;
+    if (n.find("line") != std::string::npos) return 2;
+    if (n.find("analog") != std::string::npos) return 3;
+    if (n.find("stereo mix") != std::string::npos ||
+        n.find("what u hear") != std::string::npos ||
+        n.find("wave out") != std::string::npos) return 4;
+    return 100;
+}
+
+const audio::AudioCapture::DeviceInfo* BestAuxInput(
+    const std::vector<audio::AudioCapture::DeviceInfo>& devices) {
+    const audio::AudioCapture::DeviceInfo* best = nullptr;
+    int rank = 100;
+    for (const auto& device : devices) {
+        if (!device.isCapture) continue;
+        const int next = AuxCaptureRank(device.name);
+        if (next < rank) {
+            rank = next;
+            best = &device;
+        }
+    }
+    return rank < 100 ? best : nullptr;
+}
+
+} // namespace
 
 Runtime::Runtime(utilities::Logger& logger)
     : logger_{logger} {}
@@ -112,6 +154,19 @@ bool Runtime::Initialize(const std::string& audioPath) {
         captureDevice = selection.deviceIndex;
     } else {
         logger_.INFO("Fullscreen — auto-selecting audio from config (" + audioSource + ").");
+    }
+    if (audioSource == "input" && std::getenv("PAPAGEDON_CAPTURE_DEVICE") == nullptr) {
+        try {
+            const auto devices = audio::AudioCapture::EnumerateDevices();
+            if (const auto* aux = BestAuxInput(devices)) {
+                captureDevice = aux->index;
+                logger_.INFO("AUX input selected: " + aux->name + ".");
+            } else {
+                logger_.INFO("No AUX/line input found — using the configured default.");
+            }
+        } catch (...) {
+            logger_.INFO("Audio device scan failed — using the configured default.");
+        }
     }
     audioSource_ = audioSource;
     captureDevice_ = captureDevice;
@@ -310,6 +365,31 @@ void Runtime::Update(const FrameDuration deltaTime) noexcept {
                          " (Amapiano after party).");
         } else {
             logger_.INFO("Badman theme is unavailable; keeping the current palette.");
+        }
+    }
+
+    if (renderer_.ConsumeGeneralExit()) {
+        const std::string back = generalReturnTheme_.empty()
+            ? std::string("cyberpunk") : generalReturnTheme_;
+        generalReturnTheme_.clear();
+        if (themeManager_.SetTheme(back)) {
+            autoDirector_.SetMode(ShowModeForTheme(themeManager_.CurrentId()));
+            logger_.INFO("Left GENERAL.");
+        }
+    }
+
+    if (renderer_.ConsumeGeneralEnter()) {
+        if (themeManager_.CurrentId() != "general") {
+            generalReturnTheme_ = themeManager_.CurrentId();
+        }
+        memoryLock_ = false;
+        if (themeManager_.SetTheme("general")) {
+            autoMode_ = true;
+            autoDirector_.SetMode(ShowMode::General);
+            logger_.INFO("Theme: " + themeManager_.CurrentTheme().name +
+                         " (green, open library).");
+        } else {
+            logger_.INFO("GENERAL theme is unavailable; keeping the current palette.");
         }
     }
 
