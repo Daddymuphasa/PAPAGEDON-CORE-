@@ -291,6 +291,7 @@ void DebugOverlayRenderer::RenderMenu(int windowWidth, int windowHeight, float a
         {"   T / T T   TRANCE / toggle title", false},
         {"   B / B B   BADMAN / toggle title", false},
         {"   D / D D   DEV3PACK / toggle title", false},
+        {"   J         PRIVATE PRO-PARTY / exit", false},
         {"   F1 - F7   cyber / techno / industrial /", false},
         {"             rave / aurora / nebula / matrix", false},
         {"   F10       FX on/off  (glow / bloom)", false},
@@ -468,6 +469,30 @@ void DebugOverlayRenderer::RenderDev3packWordmark(
     RenderBannerText("SOLANA BUILD STATION", (w - subWidth) * 0.5F, y,
                      subScale, windowWidth, windowHeight,
                      0.62F, 0.45F, 1.0F, alpha * breath * 0.9F);
+}
+
+void DebugOverlayRenderer::RenderPropartyWordmark(
+    int windowWidth, int windowHeight, float time, float alpha) {
+    if (!initialized_ || alpha <= 0.0F) {
+        return;
+    }
+    const float w = static_cast<float>(windowWidth);
+    const float h = static_cast<float>(windowHeight);
+    const float scale = std::max(3.2F, w / 420.0F);
+    const float subScale = std::max(2.0F, w / 520.0F);
+    const float width = 18.0F * 8.0F * scale;
+    const float subWidth = 20.0F * 8.0F * subScale;
+    const float y = h * 0.62F + std::sin(time * 0.8F) * (h * 0.004F);
+    const float breath = 0.78F + 0.18F * std::sin(time * 0.65F);
+    RenderBannerText("PRIVATE PRO-PARTY", (w - width) * 0.5F, y + 10.0F * scale,
+                     scale * 1.02F, windowWidth, windowHeight,
+                     0.45F, 0.85F, 0.12F, alpha * breath * 0.30F);
+    RenderBannerText("PRIVATE PRO-PARTY", (w - width) * 0.5F, y + 10.0F * scale,
+                     scale, windowWidth, windowHeight,
+                     0.78F, 1.0F, 0.35F, alpha * breath);
+    RenderBannerText("SAME VIBE. NEW DATE.", (w - subWidth) * 0.5F, y,
+                     subScale, windowWidth, windowHeight,
+                     0.90F, 1.0F, 0.78F, alpha * breath * 0.9F);
 }
 
 void DebugOverlayRenderer::RenderToast(const char* text, int windowWidth, int windowHeight) {

@@ -1,0 +1,19 @@
+{
+  "id": "nano-hex",
+  "index": 1,
+  "name": "Nano Hex",
+  "shader": "shaders/01_nano_hex.frag",
+  "description": "Hex plates on a dark floor. A radial ripple lifts them the way Nano Hex Genesis does.",
+  "mood": [
+    "dark",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    96,
+    132
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 10,
+  "energyLevel": "medium",
+  "source": "lib/vision/visualizers/packs.js (nano-hex) + nano-hex.js underglow mode 0"
+}

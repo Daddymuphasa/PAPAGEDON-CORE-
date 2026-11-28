@@ -42,6 +42,8 @@ public:
     void RenderBadmanWordmark(int windowWidth, int windowHeight, float time, float alpha);
     /// Draws the DEV3PACK section title.
     void RenderDev3packWordmark(int windowWidth, int windowHeight, float time, float alpha);
+    /// Draws the PRIVATE PRO-PARTY title card.
+    void RenderPropartyWordmark(int windowWidth, int windowHeight, float time, float alpha);
 
     void Shutdown() noexcept;
 

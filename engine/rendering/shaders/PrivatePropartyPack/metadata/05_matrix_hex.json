@@ -1,0 +1,18 @@
+{
+  "id": "matrix-hex",
+  "index": 5,
+  "name": "Matrix Hex",
+  "shader": "shaders/05_matrix_hex.frag",
+  "description": "Code rain on a staggered hex lattice. Glyphs are diamonds instead of blocks.",
+  "mood": [
+    "hypnotic",
+    "minimal"
+  ],
+  "recommendedBpmRange": [
+    104,
+    142
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 4,
+  "energyLevel": "medium"
+}

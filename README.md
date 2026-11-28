@@ -110,9 +110,23 @@ Press **P** to cycle those three presets yourself and leave Auto-VJ. Press
 **A** to hand presets back to Auto-VJ. Existing packs are unchanged, and the
 new feedback controls stay at zero on every older preset.
 
+## PRIVATE PRO-PARTY
+
+Press **J** for the underground-rave section. It loads
+`themes/private-proparty.json` (acid green on black) and shows only the ten
+shaders in `engine/rendering/shaders/PrivatePropartyPack/`. Auto-shader stays
+on and picks among those ten from the music. The title card reads
+PRIVATE PRO-PARTY. Press **J** again to leave, or press **T**, **B**, or **D**
+to switch into another section.
+
+Shaders from `engine/rendering/shaders/PortfolioPack/` stay in the open
+library. With no section locked, **V** (auto-shader) can land on them at
+random along with the rest of the library. A locked section does not show them.
+
 | Key | Action |
 |-----|--------|
 | D / D D | DEV3PACK section / toggle title |
+| J | PRIVATE PRO-PARTY section / leave it |
 | T / T T | TRANCE section / toggle title |
 | B / B B | BADMAN section / toggle title |
 | P | Cycle feedback-memory presets |

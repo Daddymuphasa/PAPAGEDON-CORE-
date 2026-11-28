@@ -1,0 +1,203 @@
+{
+  "pack": "Portfolio",
+  "volume": 1,
+  "version": "1.0.0",
+  "author": "PAPAGEDON",
+  "description": "Fullscreen ports of the generative visualizers in github.com/Daddymuphasa/PORTFOLIO-. Tagged Open so auto-shader can pick them during normal play.",
+  "recommendedTheme": "neon-rave",
+  "glslVersion": "330 core",
+  "shaders": [
+    {
+      "index": 1,
+      "id": "nano-hex",
+      "name": "Nano Hex",
+      "shader": "shaders/01_nano_hex.frag",
+      "energyLevel": "medium",
+      "source": "lib/vision/visualizers/packs.js (nano-hex) + nano-hex.js underglow mode 0"
+    },
+    {
+      "index": 2,
+      "id": "armor-scales",
+      "name": "Armor Scales",
+      "shader": "shaders/02_armor_scales.frag",
+      "energyLevel": "high",
+      "source": "lib/vision/visualizers/packs.js (armor-scales)"
+    },
+    {
+      "index": 3,
+      "id": "obsidian-bloom",
+      "name": "Obsidian Bloom",
+      "shader": "shaders/03_obsidian_bloom.frag",
+      "energyLevel": "low",
+      "source": "lib/vision/visualizers/packs.js (obsidian-bloom)"
+    },
+    {
+      "index": 4,
+      "id": "circuit-matrix",
+      "name": "Circuit Matrix",
+      "shader": "shaders/04_circuit_matrix.frag",
+      "energyLevel": "high",
+      "source": "lib/vision/visualizers/packs.js (circuit-matrix)"
+    },
+    {
+      "index": 5,
+      "id": "electric-nexus",
+      "name": "Electric Nexus",
+      "shader": "shaders/05_electric_nexus.frag",
+      "energyLevel": "peak",
+      "source": "lib/vision/visualizers/packs.js (electric-nexus) + electric-network.js"
+    },
+    {
+      "index": 6,
+      "id": "gilded-reactor",
+      "name": "Gilded Reactor",
+      "shader": "shaders/06_gilded_reactor.frag",
+      "energyLevel": "high",
+      "source": "lib/vision/visualizers/packs.js (gilded-reactor)"
+    },
+    {
+      "index": 7,
+      "id": "emerald-flux",
+      "name": "Emerald Flux",
+      "shader": "shaders/07_emerald_flux.frag",
+      "energyLevel": "medium",
+      "source": "lib/vision/visualizers/packs.js (emerald-flux)"
+    },
+    {
+      "index": 8,
+      "id": "halo-relay",
+      "name": "Halo Relay",
+      "shader": "shaders/08_halo_relay.frag",
+      "energyLevel": "medium",
+      "source": "lib/vision/visualizers/packs.js (halo-relay)"
+    },
+    {
+      "index": 9,
+      "id": "prism-shards",
+      "name": "Prism Shards",
+      "shader": "shaders/09_prism_shards.frag",
+      "energyLevel": "high",
+      "source": "lib/vision/visualizers/packs.js (prism-shards)"
+    },
+    {
+      "index": 10,
+      "id": "copper-pulse",
+      "name": "Copper Pulse",
+      "shader": "shaders/10_copper_pulse.frag",
+      "energyLevel": "medium",
+      "source": "lib/vision/visualizers/packs.js (copper-pulse)"
+    },
+    {
+      "index": 11,
+      "id": "resonant-sphere",
+      "name": "Resonant Sphere",
+      "shader": "shaders/11_resonant_sphere.frag",
+      "energyLevel": "low",
+      "source": "lib/vision/visualizers/sculptural-modes.js sphereMode"
+    },
+    {
+      "index": 12,
+      "id": "orbit-forge",
+      "name": "Orbit Forge",
+      "shader": "shaders/12_orbit_forge.frag",
+      "energyLevel": "high",
+      "source": "lib/vision/visualizers/sculptural-modes.js orbitMode"
+    },
+    {
+      "index": 13,
+      "id": "aurora-ribbons",
+      "name": "Aurora Ribbons",
+      "shader": "shaders/13_aurora_ribbons.frag",
+      "energyLevel": "low",
+      "source": "lib/vision/visualizers/sculptural-modes.js ribbonMode"
+    },
+    {
+      "index": 14,
+      "id": "spectrum-spires",
+      "name": "Spectrum Spires",
+      "shader": "shaders/14_spectrum_spires.frag",
+      "energyLevel": "high",
+      "source": "lib/vision/visualizers/sculptural-modes.js spireMode"
+    },
+    {
+      "index": 15,
+      "id": "stellar-drift",
+      "name": "Stellar Drift",
+      "shader": "shaders/15_stellar_drift.frag",
+      "energyLevel": "medium",
+      "source": "lib/vision/visualizers/sculptural-modes.js galaxyMode"
+    },
+    {
+      "index": 16,
+      "id": "crystal-bloom",
+      "name": "Crystal Bloom",
+      "shader": "shaders/16_crystal_bloom.frag",
+      "energyLevel": "medium",
+      "source": "lib/vision/visualizers/sculptural-modes.js crystalMode"
+    },
+    {
+      "index": 17,
+      "id": "double-helix",
+      "name": "Double Helix",
+      "shader": "shaders/17_double_helix.frag",
+      "energyLevel": "medium",
+      "source": "lib/vision/visualizers/sculptural-modes.js helixMode"
+    },
+    {
+      "index": 18,
+      "id": "liquid-mirror",
+      "name": "Liquid Mirror",
+      "shader": "shaders/18_liquid_mirror.frag",
+      "energyLevel": "low",
+      "source": "lib/vision/visualizers/sculptural-modes.js liquidMode"
+    },
+    {
+      "index": 19,
+      "id": "pulsar-core",
+      "name": "Pulsar Core",
+      "shader": "shaders/19_pulsar_core.frag",
+      "energyLevel": "peak",
+      "source": "lib/vision/visualizers/sculptural-modes.js pulsarMode"
+    },
+    {
+      "index": 20,
+      "id": "wave-tunnel",
+      "name": "Wave Tunnel",
+      "shader": "shaders/20_wave_tunnel.frag",
+      "energyLevel": "high",
+      "source": "lib/vision/visualizers/sculptural-modes.js tunnelMode"
+    },
+    {
+      "index": 21,
+      "id": "neon-tunnel",
+      "name": "Neon Tunnel",
+      "shader": "shaders/21_neon_tunnel.frag",
+      "energyLevel": "peak",
+      "source": "lib/vision/visualizers/immersive3d.ts neonTunnel"
+    },
+    {
+      "index": 22,
+      "id": "particle-galaxy",
+      "name": "Particle Galaxy",
+      "shader": "shaders/22_particle_galaxy.frag",
+      "energyLevel": "medium",
+      "source": "lib/vision/visualizers/immersive3d.ts particleGalaxy"
+    },
+    {
+      "index": 23,
+      "id": "audio-terrain",
+      "name": "Audio Terrain",
+      "shader": "shaders/23_audio_terrain.frag",
+      "energyLevel": "high",
+      "source": "lib/vision/visualizers/immersive3d.ts audioTerrain"
+    },
+    {
+      "index": 24,
+      "id": "light-cathedral",
+      "name": "Light Cathedral",
+      "shader": "shaders/24_light_cathedral.frag",
+      "energyLevel": "low",
+      "source": "lib/vision/visualizers/immersive3d.ts lightCathedral"
+    }
+  ]
+}

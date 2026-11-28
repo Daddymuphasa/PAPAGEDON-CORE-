@@ -1,0 +1,18 @@
+{
+  "id": "crt-scan",
+  "index": 9,
+  "name": "CRT Scan",
+  "shader": "shaders/09_crt_scan.frag",
+  "description": "Acid-green CRT. Barrel glass, rolling scanline, phosphor noise, and a beat flash.",
+  "mood": [
+    "dark",
+    "atmospheric"
+  ],
+  "recommendedBpmRange": [
+    90,
+    130
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 8,
+  "energyLevel": "low"
+}

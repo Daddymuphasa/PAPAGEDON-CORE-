@@ -1,0 +1,18 @@
+{
+  "id": "matrix-glitch",
+  "index": 6,
+  "name": "Matrix Glitch",
+  "shader": "shaders/06_matrix_glitch.frag",
+  "description": "Code rain torn by horizontal glitch slices. Beats shove whole rows sideways.",
+  "mood": [
+    "aggressive",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    120,
+    160
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 5,
+  "energyLevel": "peak"
+}

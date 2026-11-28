@@ -1,0 +1,19 @@
+{
+  "id": "crystal-bloom",
+  "index": 16,
+  "name": "Crystal Bloom",
+  "shader": "shaders/16_crystal_bloom.frag",
+  "description": "Radial crystals opening from a core, the Crystal Bloom mode.",
+  "mood": [
+    "cinematic",
+    "luxury"
+  ],
+  "recommendedBpmRange": [
+    94,
+    132
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 25,
+  "energyLevel": "medium",
+  "source": "lib/vision/visualizers/sculptural-modes.js crystalMode"
+}

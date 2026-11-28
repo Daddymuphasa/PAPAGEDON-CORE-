@@ -1,0 +1,19 @@
+{
+  "id": "audio-terrain",
+  "index": 23,
+  "name": "Audio Terrain",
+  "shader": "shaders/23_audio_terrain.frag",
+  "description": "A scrolling audio terrain: valley walls from fbm, neon grid lines, a sun on the horizon.",
+  "mood": [
+    "atmospheric",
+    "cinematic"
+  ],
+  "recommendedBpmRange": [
+    100,
+    146
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 32,
+  "energyLevel": "high",
+  "source": "lib/vision/visualizers/immersive3d.ts audioTerrain"
+}

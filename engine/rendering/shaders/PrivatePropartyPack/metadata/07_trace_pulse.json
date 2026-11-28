@@ -1,0 +1,18 @@
+{
+  "id": "trace-pulse",
+  "index": 7,
+  "name": "Trace Pulse",
+  "shader": "shaders/07_trace_pulse.frag",
+  "description": "Circuit traces with a bright packet riding each line, locked to the beat phase.",
+  "mood": [
+    "aggressive",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    118,
+    155
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 6,
+  "energyLevel": "high"
+}

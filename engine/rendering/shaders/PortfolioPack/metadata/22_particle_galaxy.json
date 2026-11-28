@@ -1,0 +1,19 @@
+{
+  "id": "particle-galaxy",
+  "index": 22,
+  "name": "Particle Galaxy",
+  "shader": "shaders/22_particle_galaxy.frag",
+  "description": "A four-arm particle galaxy with a warm core, the Particle Galaxy 3D scene.",
+  "mood": [
+    "cinematic",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    96,
+    140
+  ],
+  "recommendedTheme": "neon-rave",
+  "composition": 31,
+  "energyLevel": "medium",
+  "source": "lib/vision/visualizers/immersive3d.ts particleGalaxy"
+}

@@ -325,6 +325,30 @@ void Runtime::Update(const FrameDuration deltaTime) noexcept {
         }
     }
 
+    if (renderer_.ConsumePropartyExit()) {
+        const std::string back = propartyReturnTheme_.empty()
+            ? std::string("cyberpunk") : propartyReturnTheme_;
+        propartyReturnTheme_.clear();
+        if (themeManager_.SetTheme(back)) {
+            autoDirector_.SetMode(ShowModeForTheme(themeManager_.CurrentId()));
+            logger_.INFO("Left PRIVATE PRO-PARTY.");
+        }
+    }
+
+    if (renderer_.ConsumePropartyEnter()) {
+        if (themeManager_.CurrentId() != "private-proparty") {
+            propartyReturnTheme_ = themeManager_.CurrentId();
+        }
+        memoryLock_ = false;
+        if (themeManager_.SetTheme("private-proparty")) {
+            autoMode_ = true;
+            autoDirector_.SetMode(ShowMode::Proparty);
+            logger_.INFO("Theme: " + themeManager_.CurrentTheme().name + ".");
+        } else {
+            logger_.INFO("PRIVATE PRO-PARTY theme is unavailable; keeping the current palette.");
+        }
+    }
+
     if (renderer_.ConsumeMemoryPresetRequest()) {
         static constexpr PresetId kMemoryPresets[] = {
             PresetId::TrailHold,

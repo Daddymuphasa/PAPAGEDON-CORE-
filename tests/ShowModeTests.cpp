@@ -47,6 +47,10 @@ int main() {
     Require(SceneAllowed(ShowMode::Dev3pack, ShowMode::Dev3pack), "DEV3PACK hid its own scenes");
     Require(SceneAllowed(ShowMode::Open, ShowMode::Badman), "Open mode lost library access");
     Require(SceneAllowed(ShowMode::Open, ShowMode::Dev3pack), "Open mode lost the DEV3PACK pack");
+    Require(SceneAllowed(ShowMode::Open, ShowMode::Proparty), "Open mode lost the portfolio-adjacent pack");
+    Require(!SceneAllowed(ShowMode::Proparty, ShowMode::Dev3pack), "PRO-PARTY admitted DEV3PACK");
+    Require(SceneAllowed(ShowMode::Proparty, ShowMode::Proparty), "PRO-PARTY hid its own scenes");
+    Require(!SceneAllowed(ShowMode::Trance, ShowMode::Proparty), "TRANCE admitted PRO-PARTY");
     Require(GetPreset(PresetId::Aurora).pgx.feedback.dropClear == 0.0f,
             "existing presets gained drop-clear");
     Require(GetPreset(PresetId::TrailHold).pgx.feedback.dropClear > 0.8f,
@@ -59,6 +63,7 @@ int main() {
     Require(themes.SetTheme("trance"), "TRANCE fallback missing");
     Require(themes.SetTheme("badman"), "Badman fallback missing");
     Require(themes.SetTheme("dev3pack"), "DEV3PACK fallback missing");
+    Require(themes.SetTheme("private-proparty"), "PRIVATE PRO-PARTY fallback missing");
     Require(themes.LoadTheme("engine/rendering/shaders/TranceExperiencePack/trance-theme.json"), "TRANCE JSON failed");
     Require(themes.CurrentTheme().motion < 0.65f, "TRANCE motion settings were ignored");
 

@@ -87,6 +87,9 @@ private:
     bool memoryLock_ = false;
     int  memoryIndex_ = 2;
 
+    // Theme to restore when J leaves PRIVATE PRO-PARTY.
+    std::string propartyReturnTheme_;
+
     // Optional demo mode: when PAPAGEDON_DEMO_CYCLE is set to a positive number
     // of seconds, the runtime advances to the next preset on that interval.
     // Off by default (zero), so normal runs are unaffected.
