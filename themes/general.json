@@ -1,0 +1,16 @@
+{
+  "id": "general",
+  "name": "GENERAL",
+  "palette": {
+    "primary": "#B6FF3C",
+    "secondary": "#163000",
+    "accent": "#E8FFC8",
+    "background": "#050805"
+  },
+  "glow": 0.70,
+  "bloom": 0.55,
+  "motion": 1.10,
+  "noise": 0.22,
+  "distortion": 0.90,
+  "transitionSpeed": 8
+}

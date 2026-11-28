@@ -89,6 +89,8 @@ private:
 
     // Theme to restore when J leaves PRIVATE PRO-PARTY.
     std::string propartyReturnTheme_;
+    // Theme to restore when B leaves GENERAL.
+    std::string generalReturnTheme_;
 
     // Optional demo mode: when PAPAGEDON_DEMO_CYCLE is set to a positive number
     // of seconds, the runtime advances to the next preset on that interval.

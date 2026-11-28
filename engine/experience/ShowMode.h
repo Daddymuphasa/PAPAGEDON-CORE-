@@ -4,18 +4,22 @@
 
 namespace papagedon {
 
-enum class ShowMode { Open, Trance, Badman, Dev3pack, Proparty };
+enum class ShowMode { Open, Trance, Badman, Dev3pack, Proparty, General };
 
 constexpr ShowMode ShowModeForTheme(std::string_view id) noexcept {
     return id == "trance" ? ShowMode::Trance
          : id == "badman" ? ShowMode::Badman
          : id == "dev3pack" ? ShowMode::Dev3pack
          : id == "private-proparty" ? ShowMode::Proparty
+         : id == "general" ? ShowMode::General
          : ShowMode::Open;
 }
 
 constexpr bool SceneAllowed(ShowMode section, ShowMode scene) noexcept {
-    return section == ShowMode::Open || section == scene;
+    if (section == ShowMode::Open) return true;
+    // GENERAL plays every pack that is not locked to a branded section.
+    if (section == ShowMode::General) return scene == ShowMode::Open;
+    return section == scene;
 }
 
 // How long auto-shader and AutoDirector hold a visualizer before the next one.

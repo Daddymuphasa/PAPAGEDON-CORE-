@@ -60,6 +60,11 @@ int main() {
     Require(!SceneAllowed(ShowMode::Proparty, ShowMode::Dev3pack), "PRO-PARTY admitted DEV3PACK");
     Require(SceneAllowed(ShowMode::Proparty, ShowMode::Proparty), "PRO-PARTY hid its own scenes");
     Require(!SceneAllowed(ShowMode::Trance, ShowMode::Proparty), "TRANCE admitted PRO-PARTY");
+    Require(SceneAllowed(ShowMode::General, ShowMode::Open), "GENERAL hid the open library");
+    Require(!SceneAllowed(ShowMode::General, ShowMode::Badman), "GENERAL admitted BADMAN");
+    Require(!SceneAllowed(ShowMode::General, ShowMode::Proparty), "GENERAL admitted PRO-PARTY");
+    Require(ShowModeForTheme("general") == ShowMode::General, "GENERAL theme id was not mapped");
+    Require(ShowModeForTheme("badman") == ShowMode::Badman, "BADMAN theme id changed");
     Require(GetPreset(PresetId::Aurora).pgx.feedback.dropClear == 0.0f,
             "existing presets gained drop-clear");
     Require(GetPreset(PresetId::TrailHold).pgx.feedback.dropClear > 0.8f,
@@ -73,6 +78,7 @@ int main() {
     Require(themes.SetTheme("badman"), "Badman fallback missing");
     Require(themes.SetTheme("dev3pack"), "DEV3PACK fallback missing");
     Require(themes.SetTheme("private-proparty"), "PRIVATE PRO-PARTY fallback missing");
+    Require(themes.SetTheme("general"), "GENERAL fallback missing");
     Require(themes.LoadTheme("engine/rendering/shaders/TranceExperiencePack/trance-theme.json"), "TRANCE JSON failed");
     Require(themes.CurrentTheme().motion < 0.65f, "TRANCE motion settings were ignored");
 

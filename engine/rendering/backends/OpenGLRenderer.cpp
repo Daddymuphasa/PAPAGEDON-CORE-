@@ -592,6 +592,24 @@ void main(){
 )GLSL";
 
 // Compiles a vertex + fragment pair into a linked program (0 on failure).
+// GENERAL post pass. Luminance becomes acid green; near-black stays black,
+// so hardcoded pack colours still read as the flyer palette.
+constexpr const char* kGreenTintFragment = R"GLSL(
+#version 330 core
+in vec2 vUV;
+out vec4 fragColor;
+uniform sampler2D uFrame;
+void main() {
+    vec3 c = texture(uFrame, vUV).rgb;
+    float y = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    float ink = smoothstep(0.02, 0.72, y);
+    float hot = smoothstep(0.40, 0.95, y);
+    vec3 acid = vec3(0.714, 1.0, 0.235);
+    vec3 pale = vec3(0.910, 1.0, 0.820);
+    fragColor = vec4(mix(acid, pale, hot) * ink, 1.0);
+}
+)GLSL";
+
 [[nodiscard]] unsigned int CompileGLProgram(const char* vs, const char* fs) noexcept {
     const auto stage = [](GLenum type, const char* src) -> unsigned int {
         const unsigned int sh = glCreateShader(type);
@@ -747,6 +765,8 @@ public:
     int          pgxReadIndex = 0;
     bool         pgxFeedbackPrimed = false;
     unsigned int pgxFeedbackProgram = 0;
+    unsigned int greenTintProgram = 0;
+    int          greenTintLocFrame = -1;
     int          pgxLocScene = -1;
     int          pgxLocPrevious = -1;
     int          pgxLocTime = -1;
@@ -836,9 +856,14 @@ public:
     bool showTranceWordmark = false;
     double tranceWordmarkStart = 0.0;
     bool badmanKeyWasPressed = false;
+    DeferredTap generalTap;
     bool pendingBadmanRequest = false;
+    bool pendingGeneralEnter = false;
+    bool pendingGeneralExit = false;
     bool showBadmanWordmark = false;
+    bool showGeneralWordmark = false;
     double badmanWordmarkStart = 0.0;
+    double generalWordmarkStart = 0.0;
     bool dev3packKeyWasPressed = false;
     DoubleTap dev3packTap;
     bool pendingDev3packRequest = false;
@@ -907,8 +932,10 @@ public:
         int   energyTier  = 1;   // 0=low, 1=medium, 2=high, 3=peak
         float bassBias    = 0.0f; // >0 favours bass-heavy music
         float trebleBias  = 0.0f; // >0 favours treble-heavy music
+        bool  portfolio   = false;
     };
     std::vector<ShaderMeta> shaderMeta;  // parallel to shaderLib (slot 1..N)
+    std::vector<int> generalPlaylist;    // 1-based slots: Portfolio first, then the rest
 
     // Smart auto-shader state.
     int   recentShaders[4]   = {-1, -1, -1, -1};
@@ -1063,6 +1090,7 @@ bool OpenGLRenderer::Initialize() {
                                  : packName == "Dev3packPack" ? ShowMode::Dev3pack
                                  : packName == "PrivatePropartyPack" ? ShowMode::Proparty
                                  : ShowMode::Open;
+                    meta.portfolio = packName == "PortfolioPack";
                     const auto metaPath = packDir / "metadata" / (stem + ".json");
                     if (std::ifstream mf(metaPath, std::ios::binary); mf) {
                         std::ostringstream ms; ms << mf.rdbuf();
@@ -1103,6 +1131,17 @@ bool OpenGLRenderer::Initialize() {
                     std::fprintf(stderr, "[ShaderLib] skipped (compile failed): %s\n", file.c_str());
                 }
             }
+            implementation_->generalPlaylist.clear();
+            std::vector<int> rest;
+            for (std::size_t i = 0; i < implementation_->shaderMeta.size(); ++i) {
+                const auto& meta = implementation_->shaderMeta[i];
+                if (meta.section != ShowMode::Open) continue;
+                const int slot = static_cast<int>(i + 1);
+                if (meta.portfolio) implementation_->generalPlaylist.push_back(slot);
+                else rest.push_back(slot);
+            }
+            implementation_->generalPlaylist.insert(
+                implementation_->generalPlaylist.end(), rest.begin(), rest.end());
         }
     } catch (...) {
         std::fprintf(stderr, "[ShaderLib] shader directory scan failed — continuing with built-in shader only.\n");
@@ -1165,6 +1204,13 @@ bool OpenGLRenderer::Initialize() {
     }
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glBindTexture(GL_TEXTURE_2D, 0);
+
+    implementation_->greenTintProgram =
+        CompileGLProgram(ShaderManager::DefaultVertexSource(), kGreenTintFragment);
+    if (implementation_->greenTintProgram != 0) {
+        implementation_->greenTintLocFrame =
+            glGetUniformLocation(implementation_->greenTintProgram, "uFrame");
+    }
 
     implementation_->pgxFeedbackProgram =
         CompileGLProgram(ShaderManager::DefaultVertexSource(), kPgxFeedbackFragment);
@@ -1507,13 +1553,14 @@ void OpenGLRenderer::ActivateSection(const ShowMode mode) {
     impl.showBadmanWordmark = mode == ShowMode::Badman;
     impl.showDev3packWordmark = mode == ShowMode::Dev3pack;
     impl.showPropartyWordmark = mode == ShowMode::Proparty;
+    impl.showGeneralWordmark = mode == ShowMode::General;
     if (mode == ShowMode::Open) return;
 
     impl.autoShader = true;
     impl.introActive = false;
     const double now = glfwGetTime();
     impl.tranceWordmarkStart = impl.badmanWordmarkStart = impl.dev3packWordmarkStart = now;
-    impl.propartyWordmarkStart = now;
+    impl.propartyWordmarkStart = impl.generalWordmarkStart = now;
     impl.lastSwitchTime = now;
     impl.phraseBeats = 0;
     impl.pgxFeedbackPrimed = false;
@@ -1533,14 +1580,22 @@ void OpenGLRenderer::ActivateSection(const ShowMode mode) {
         opening = "floor-grid";
         toast = "PRIVATE PRO-PARTY - automatic scenes";
         label = "PRIVATE PRO-PARTY";
+    } else if (mode == ShowMode::General) {
+        opening = "";
+        toast = "GENERAL - automatic scenes";
+        label = "GENERAL";
     }
 
     int target = 0;
-    for (std::size_t i = 0; i < impl.shaderMeta.size(); ++i) {
-        const auto& meta = impl.shaderMeta[i];
-        if (!SceneAllowed(mode, meta.section)) continue;
-        if (target == 0) target = static_cast<int>(i + 1);
-        if (meta.id == opening) { target = static_cast<int>(i + 1); break; }
+    if (mode == ShowMode::General && !impl.generalPlaylist.empty()) {
+        target = impl.generalPlaylist.front();
+    } else {
+        for (std::size_t i = 0; i < impl.shaderMeta.size(); ++i) {
+            const auto& meta = impl.shaderMeta[i];
+            if (!SceneAllowed(mode, meta.section)) continue;
+            if (target == 0) target = static_cast<int>(i + 1);
+            if (meta.id == opening) { target = static_cast<int>(i + 1); break; }
+        }
     }
     BeginShaderTransition(target);
     impl.toastText = toast;
@@ -1785,6 +1840,19 @@ void OpenGLRenderer::Render(
         const double since = currentTime - implementation_->lastSwitchTime;
         // kVisualizerHoldSeconds is the only gate. A drop or a beat cannot cut early.
         if (!implementation_->transitioning && since >= kVisualizerHoldSeconds) {
+            if (implementation_->section == ShowMode::General &&
+                !implementation_->generalPlaylist.empty()) {
+                const auto& playlist = implementation_->generalPlaylist;
+                int next = playlist.front();
+                for (std::size_t i = 0; i < playlist.size(); ++i) {
+                    if (playlist[i] == implementation_->activeShader) {
+                        next = playlist[(i + 1) % playlist.size()];
+                        break;
+                    }
+                }
+                BeginShaderTransition(next);
+                implementation_->lastSwitchTime = currentTime;
+            } else {
             const int count = 1 + static_cast<int>(implementation_->shaderLib.size());
             if (count > 1 && !implementation_->shaderMeta.empty()) {
                 const float bpm    = implementation_->smoothBpm;
@@ -1843,6 +1911,7 @@ void OpenGLRenderer::Render(
                 BeginShaderTransition((implementation_->activeShader + 1) % count);
             }
             implementation_->lastSwitchTime = currentTime;
+            }
         }
     }
 
@@ -2132,11 +2201,26 @@ void OpenGLRenderer::Render(
             glBindTexture(GL_TEXTURE_2D, 0);
         }
 
-        glBindFramebuffer(GL_READ_FRAMEBUFFER, implementation_->pgxFeedbackFBO[writeIndex]);
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-        glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
-                          GL_COLOR_BUFFER_BIT, GL_NEAREST);
-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        if (mode == ShowMode::General && implementation_->greenTintProgram != 0) {
+            glBindFramebuffer(GL_FRAMEBUFFER, 0);
+            glViewport(0, 0, width, height);
+            glDisable(GL_BLEND);
+            glUseProgram(implementation_->greenTintProgram);
+            glActiveTexture(GL_TEXTURE0);
+            glBindTexture(GL_TEXTURE_2D, implementation_->pgxFeedbackTex[writeIndex]);
+            if (implementation_->greenTintLocFrame >= 0)
+                glUniform1i(implementation_->greenTintLocFrame, 0);
+            glBindVertexArray(fullscreenVAO_);
+            glDrawArrays(GL_TRIANGLES, 0, 3);
+            glBindVertexArray(0u);
+            glBindTexture(GL_TEXTURE_2D, 0);
+        } else {
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, implementation_->pgxFeedbackFBO[writeIndex]);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+            glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
+                              GL_COLOR_BUFFER_BIT, GL_NEAREST);
+            glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        }
 
         glActiveTexture(GL_TEXTURE1);
         glBindTexture(GL_TEXTURE_2D, 0);
@@ -2146,11 +2230,26 @@ void OpenGLRenderer::Render(
         implementation_->pgxReadIndex = writeIndex;
         implementation_->pgxFeedbackPrimed = true;
     } else {
-        glBindFramebuffer(GL_READ_FRAMEBUFFER, implementation_->pgxSceneFBO);
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-        glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
-                          GL_COLOR_BUFFER_BIT, GL_NEAREST);
-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        if (mode == ShowMode::General && implementation_->greenTintProgram != 0) {
+            glBindFramebuffer(GL_FRAMEBUFFER, 0);
+            glViewport(0, 0, width, height);
+            glDisable(GL_BLEND);
+            glUseProgram(implementation_->greenTintProgram);
+            glActiveTexture(GL_TEXTURE0);
+            glBindTexture(GL_TEXTURE_2D, implementation_->pgxSceneTex);
+            if (implementation_->greenTintLocFrame >= 0)
+                glUniform1i(implementation_->greenTintLocFrame, 0);
+            glBindVertexArray(fullscreenVAO_);
+            glDrawArrays(GL_TRIANGLES, 0, 3);
+            glBindVertexArray(0u);
+            glBindTexture(GL_TEXTURE_2D, 0);
+        } else {
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, implementation_->pgxSceneFBO);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+            glBlitFramebuffer(0, 0, width, height, 0, 0, width, height,
+                              GL_COLOR_BUFFER_BIT, GL_NEAREST);
+            glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        }
     }
 
     // ── Debug overlay (rendered on top, uses its own program internally) ──
@@ -2210,6 +2309,11 @@ void OpenGLRenderer::Render(
             width, height,
             static_cast<float>(currentTime - implementation_->propartyWordmarkStart), 1.0f);
     }
+    if (implementation_->showGeneralWordmark) {
+        implementation_->debugOverlay.RenderGeneralWordmark(
+            width, height,
+            static_cast<float>(currentTime - implementation_->generalWordmarkStart), 1.0f);
+    }
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
@@ -2251,27 +2355,47 @@ bool OpenGLRenderer::EndFrame() {
             implementation_->pendingBadmanRequest = false;
             implementation_->pendingDev3packRequest = false;
             implementation_->pendingPropartyEnter = false;
+            implementation_->pendingGeneralEnter = false;
             implementation_->propartyTap.Cancel();
+            implementation_->generalTap.Cancel();
             implementation_->sectionRequested = implementation_->section != ShowMode::Trance;
             implementation_->autoShader = true;
         }
     }
     implementation_->tranceKeyWasPressed = tranceIsPressed;
 
-    // 'B' selects the lively Badman/Amapiano section.
+    // 'B' enters GENERAL immediately. While that section is current, a single
+    // press leaves only after the double-tap window, and a second press inside
+    // the window toggles the title without leaving.
     const bool badmanIsPressed =
         glfwGetKey(implementation_->window, GLFW_KEY_B) == GLFW_PRESS;
-    if (badmanIsPressed && !implementation_->badmanKeyWasPressed) {
-        if (implementation_->badmanTap.Press(glfwGetTime()) && implementation_->section == ShowMode::Badman) {
-            implementation_->showBadmanWordmark = !implementation_->showBadmanWordmark;
-            std::fprintf(stderr, "[Show] BADMAN title: %s\n", implementation_->showBadmanWordmark ? "on" : "off");
-        } else {
-            implementation_->pendingBadmanRequest = true;
+    const bool generalRising = badmanIsPressed && !implementation_->badmanKeyWasPressed;
+    if (implementation_->section == ShowMode::General) {
+        const DeferredTap::Kind tap =
+            implementation_->generalTap.Advance(glfwGetTime(), generalRising);
+        if (tap == DeferredTap::Kind::Double) {
+            implementation_->showGeneralWordmark = !implementation_->showGeneralWordmark;
+            implementation_->pendingGeneralExit = false;
+            std::fprintf(stderr, "[Show] GENERAL title: %s\n",
+                         implementation_->showGeneralWordmark ? "on" : "off");
+        } else if (tap == DeferredTap::Kind::Single) {
+            implementation_->pendingGeneralExit = true;
+            implementation_->pendingGeneralEnter = false;
+            implementation_->sectionRequested = true;
+            implementation_->autoShader = false;
+            implementation_->showGeneralWordmark = false;
+            std::fprintf(stderr, "[Show] GENERAL: off\n");
+        }
+    } else {
+        implementation_->generalTap.Cancel();
+        if (generalRising) {
+            implementation_->pendingGeneralEnter = true;
+            implementation_->pendingGeneralExit = false;
             implementation_->pendingTranceRequest = false;
             implementation_->pendingDev3packRequest = false;
             implementation_->pendingPropartyEnter = false;
             implementation_->propartyTap.Cancel();
-            implementation_->sectionRequested = implementation_->section != ShowMode::Badman;
+            implementation_->sectionRequested = true;
             implementation_->autoShader = true;
         }
     }
@@ -2289,7 +2413,9 @@ bool OpenGLRenderer::EndFrame() {
             implementation_->pendingTranceRequest = false;
             implementation_->pendingBadmanRequest = false;
             implementation_->pendingPropartyEnter = false;
+            implementation_->pendingGeneralEnter = false;
             implementation_->propartyTap.Cancel();
+            implementation_->generalTap.Cancel();
             implementation_->sectionRequested = implementation_->section != ShowMode::Dev3pack;
             implementation_->autoShader = true;
         }
@@ -2323,6 +2449,8 @@ bool OpenGLRenderer::EndFrame() {
         if (propartyRising) {
             implementation_->pendingPropartyEnter = true;
             implementation_->pendingPropartyExit = false;
+            implementation_->pendingGeneralEnter = false;
+            implementation_->generalTap.Cancel();
             implementation_->pendingTranceRequest = false;
             implementation_->pendingBadmanRequest = false;
             implementation_->pendingDev3packRequest = false;
@@ -2520,6 +2648,24 @@ bool OpenGLRenderer::ConsumeTranceRequest() noexcept {
     return requested;
 }
 
+bool OpenGLRenderer::ConsumeGeneralEnter() noexcept {
+    if (!implementation_) {
+        return false;
+    }
+    const bool requested = implementation_->pendingGeneralEnter;
+    implementation_->pendingGeneralEnter = false;
+    return requested;
+}
+
+bool OpenGLRenderer::ConsumeGeneralExit() noexcept {
+    if (!implementation_) {
+        return false;
+    }
+    const bool requested = implementation_->pendingGeneralExit;
+    implementation_->pendingGeneralExit = false;
+    return requested;
+}
+
 bool OpenGLRenderer::ConsumeBadmanRequest() noexcept {
     if (!implementation_) {
         return false;
@@ -2637,6 +2783,10 @@ void OpenGLRenderer::Shutdown() noexcept {
     if (implementation_->pgxFeedbackProgram != 0) {
         glDeleteProgram(implementation_->pgxFeedbackProgram);
         implementation_->pgxFeedbackProgram = 0;
+    }
+    if (implementation_->greenTintProgram != 0) {
+        glDeleteProgram(implementation_->greenTintProgram);
+        implementation_->greenTintProgram = 0;
     }
     if (implementation_->pgxAudioShapeProgram != 0) {
         glDeleteProgram(implementation_->pgxAudioShapeProgram);

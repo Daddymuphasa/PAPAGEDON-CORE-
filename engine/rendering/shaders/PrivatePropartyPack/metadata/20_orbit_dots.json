@@ -1,0 +1,18 @@
+{
+  "id": "orbit-dots",
+  "index": 20,
+  "name": "Orbit Dots",
+  "shader": "shaders/20_orbit_dots.frag",
+  "description": "Dots on one circle, stepping with the beat phase.",
+  "mood": [
+    "minimal",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    108,
+    152
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 19,
+  "energyLevel": "high"
+}

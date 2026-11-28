@@ -1,0 +1,18 @@
+{
+  "id": "crosshair",
+  "index": 19,
+  "name": "Crosshair",
+  "shader": "shaders/19_crosshair.frag",
+  "description": "A crosshair. The gap opens with energy.",
+  "mood": [
+    "minimal",
+    "hypnotic"
+  ],
+  "recommendedBpmRange": [
+    100,
+    150
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 18,
+  "energyLevel": "medium"
+}

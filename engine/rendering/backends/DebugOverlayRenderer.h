@@ -44,6 +44,8 @@ public:
     void RenderDev3packWordmark(int windowWidth, int windowHeight, float time, float alpha);
     /// Draws the PRIVATE PRO-PARTY title card.
     void RenderPropartyWordmark(int windowWidth, int windowHeight, float time, float alpha);
+    /// Draws the GENERAL title card.
+    void RenderGeneralWordmark(int windowWidth, int windowHeight, float time, float alpha);
 
     void Shutdown() noexcept;
 

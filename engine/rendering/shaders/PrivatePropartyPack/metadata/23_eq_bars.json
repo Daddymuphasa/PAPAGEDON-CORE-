@@ -1,0 +1,18 @@
+{
+  "id": "eq-bars",
+  "index": 23,
+  "name": "EQ Bars",
+  "shader": "shaders/23_eq_bars.frag",
+  "description": "Short equalizer bars across the bottom.",
+  "mood": [
+    "minimal",
+    "aggressive"
+  ],
+  "recommendedBpmRange": [
+    114,
+    158
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 22,
+  "energyLevel": "peak"
+}

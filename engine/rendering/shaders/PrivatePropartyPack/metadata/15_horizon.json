@@ -1,0 +1,18 @@
+{
+  "id": "horizon",
+  "index": 15,
+  "name": "Horizon",
+  "shader": "shaders/15_horizon.frag",
+  "description": "A single horizon line with a bass glow under it.",
+  "mood": [
+    "minimal",
+    "atmospheric"
+  ],
+  "recommendedBpmRange": [
+    88,
+    130
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 14,
+  "energyLevel": "low"
+}

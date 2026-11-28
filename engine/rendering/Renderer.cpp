@@ -83,6 +83,14 @@ bool Renderer::ConsumeBadmanRequest() noexcept {
     return backend_ != nullptr && backend_->ConsumeBadmanRequest();
 }
 
+bool Renderer::ConsumeGeneralEnter() noexcept {
+    return backend_ != nullptr && backend_->ConsumeGeneralEnter();
+}
+
+bool Renderer::ConsumeGeneralExit() noexcept {
+    return backend_ != nullptr && backend_->ConsumeGeneralExit();
+}
+
 bool Renderer::ConsumeDev3packRequest() noexcept {
     return backend_ != nullptr && backend_->ConsumeDev3packRequest();
 }

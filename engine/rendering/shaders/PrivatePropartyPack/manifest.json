@@ -3,7 +3,7 @@
   "volume": 1,
   "version": "1.0.0",
   "author": "PAPAGEDON",
-  "description": "Ten acid-green fragment shaders for the PRIVATE PRO-PARTY underground rave: three grids, three matrix rains, and four on-theme looks.",
+  "description": "Thirty acid-green fragment shaders for the PRIVATE PRO-PARTY underground rave. The last twenty are deliberately minimal: lines, dots, bars, rings and pulses.",
   "recommendedTheme": "private-proparty",
   "artDirection": {
     "primary": "#B6FF3C",
@@ -88,6 +88,146 @@
       "name": "Scratch Panels",
       "shader": "shaders/10_scratch_panels.frag",
       "energyLevel": "medium"
+    },
+    {
+      "index": 11,
+      "id": "dot-field",
+      "name": "Dot Field",
+      "shader": "shaders/11_dot_field.frag",
+      "energyLevel": "low"
+    },
+    {
+      "index": 12,
+      "id": "scan-bars",
+      "name": "Scan Bars",
+      "shader": "shaders/12_scan_bars.frag",
+      "energyLevel": "medium"
+    },
+    {
+      "index": 13,
+      "id": "pulse-ring",
+      "name": "Pulse Ring",
+      "shader": "shaders/13_pulse_ring.frag",
+      "energyLevel": "high"
+    },
+    {
+      "index": 14,
+      "id": "line-curtain",
+      "name": "Line Curtain",
+      "shader": "shaders/14_line_curtain.frag",
+      "energyLevel": "low"
+    },
+    {
+      "index": 15,
+      "id": "horizon",
+      "name": "Horizon",
+      "shader": "shaders/15_horizon.frag",
+      "energyLevel": "low"
+    },
+    {
+      "index": 16,
+      "id": "brackets",
+      "name": "Brackets",
+      "shader": "shaders/16_brackets.frag",
+      "energyLevel": "medium"
+    },
+    {
+      "index": 17,
+      "id": "beat-dots",
+      "name": "Beat Dots",
+      "shader": "shaders/17_beat_dots.frag",
+      "energyLevel": "high"
+    },
+    {
+      "index": 18,
+      "id": "columns",
+      "name": "Columns",
+      "shader": "shaders/18_columns.frag",
+      "energyLevel": "medium"
+    },
+    {
+      "index": 19,
+      "id": "crosshair",
+      "name": "Crosshair",
+      "shader": "shaders/19_crosshair.frag",
+      "energyLevel": "medium"
+    },
+    {
+      "index": 20,
+      "id": "orbit-dots",
+      "name": "Orbit Dots",
+      "shader": "shaders/20_orbit_dots.frag",
+      "energyLevel": "high"
+    },
+    {
+      "index": 21,
+      "id": "dash-grid",
+      "name": "Dash Grid",
+      "shader": "shaders/21_dash_grid.frag",
+      "energyLevel": "low"
+    },
+    {
+      "index": 22,
+      "id": "one-ring",
+      "name": "One Ring",
+      "shader": "shaders/22_one_ring.frag",
+      "energyLevel": "low"
+    },
+    {
+      "index": 23,
+      "id": "eq-bars",
+      "name": "EQ Bars",
+      "shader": "shaders/23_eq_bars.frag",
+      "energyLevel": "peak"
+    },
+    {
+      "index": 24,
+      "id": "tick-rings",
+      "name": "Tick Rings",
+      "shader": "shaders/24_tick_rings.frag",
+      "energyLevel": "medium"
+    },
+    {
+      "index": 25,
+      "id": "hatch",
+      "name": "Hatch",
+      "shader": "shaders/25_hatch.frag",
+      "energyLevel": "medium"
+    },
+    {
+      "index": 26,
+      "id": "core-pulse",
+      "name": "Core Pulse",
+      "shader": "shaders/26_core_pulse.frag",
+      "energyLevel": "peak"
+    },
+    {
+      "index": 27,
+      "id": "stairs",
+      "name": "Stairs",
+      "shader": "shaders/27_stairs.frag",
+      "energyLevel": "medium"
+    },
+    {
+      "index": 28,
+      "id": "dot-ring",
+      "name": "Dot Ring",
+      "shader": "shaders/28_dot_ring.frag",
+      "energyLevel": "high"
+    },
+    {
+      "index": 29,
+      "id": "frame-scan",
+      "name": "Frame Scan",
+      "shader": "shaders/29_frame_scan.frag",
+      "energyLevel": "low"
+    },
+    {
+      "index": 30,
+      "id": "twin-pulse",
+      "name": "Twin Pulse",
+      "shader": "shaders/30_twin_pulse.frag",
+      "energyLevel": "peak"
     }
   ]
 }

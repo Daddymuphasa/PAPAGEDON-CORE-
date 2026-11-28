@@ -45,6 +45,8 @@ public:
     [[nodiscard]] int ConsumeThemeRequest() noexcept;
     [[nodiscard]] bool ConsumeTranceRequest() noexcept;
     [[nodiscard]] bool ConsumeBadmanRequest() noexcept;
+    [[nodiscard]] bool ConsumeGeneralEnter() noexcept;
+    [[nodiscard]] bool ConsumeGeneralExit() noexcept;
     [[nodiscard]] bool ConsumeDev3packRequest() noexcept;
     [[nodiscard]] bool ConsumePropartyEnter() noexcept;
     [[nodiscard]] bool ConsumePropartyExit() noexcept;

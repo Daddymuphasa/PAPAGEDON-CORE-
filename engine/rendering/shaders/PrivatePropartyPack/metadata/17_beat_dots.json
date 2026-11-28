@@ -1,0 +1,18 @@
+{
+  "id": "beat-dots",
+  "index": 17,
+  "name": "Beat Dots",
+  "shader": "shaders/17_beat_dots.frag",
+  "description": "Three dots in a row. The centre one flashes on the beat.",
+  "mood": [
+    "minimal",
+    "aggressive"
+  ],
+  "recommendedBpmRange": [
+    112,
+    155
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 16,
+  "energyLevel": "high"
+}

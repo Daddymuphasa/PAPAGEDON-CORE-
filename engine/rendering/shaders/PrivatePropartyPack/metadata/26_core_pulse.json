@@ -1,0 +1,18 @@
+{
+  "id": "core-pulse",
+  "index": 26,
+  "name": "Core Pulse",
+  "shader": "shaders/26_core_pulse.frag",
+  "description": "A soft core that punches on the kick.",
+  "mood": [
+    "minimal",
+    "aggressive"
+  ],
+  "recommendedBpmRange": [
+    116,
+    160
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 25,
+  "energyLevel": "peak"
+}

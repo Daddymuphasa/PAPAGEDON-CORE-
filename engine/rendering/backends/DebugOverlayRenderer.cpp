@@ -289,7 +289,7 @@ void DebugOverlayRenderer::RenderMenu(int windowWidth, int windowHeight, float a
         {"", false},
         {" COLOUR", true},
         {"   T / T T   TRANCE / toggle title", false},
-        {"   B / B B   BADMAN / toggle title", false},
+        {"   B / B B   GENERAL exit / title", false},
         {"   D / D D   DEV3PACK / toggle title", false},
         {"   J / J J   PRO-PARTY exit / title", false},
         {"   F1 - F7   cyber / techno / industrial /", false},
@@ -490,6 +490,25 @@ void DebugOverlayRenderer::RenderPropartyWordmark(
     const float x = (w - textW) * 0.5F;
     const float y = (h - textH) * 0.5F;
     RenderBannerText("PRIVATE PRO-PARTY", x, y, scale,
+                     windowWidth, windowHeight,
+                     0.78F, 1.0F, 0.35F, alpha);
+}
+
+void DebugOverlayRenderer::RenderGeneralWordmark(
+    int windowWidth, int windowHeight, float time, float alpha) {
+    if (!initialized_ || alpha <= 0.0F) {
+        return;
+    }
+    (void)time;
+    const float w = static_cast<float>(windowWidth);
+    const float h = static_cast<float>(windowHeight);
+    constexpr float kChars = 7.0F;
+    constexpr float kGlyph = 8.0F;
+    const float scale = std::max(1.0F, std::min(w / (kChars * kGlyph * 1.8F),
+                                                 h / (kGlyph * 6.0F)));
+    const float textW = kChars * kGlyph * scale;
+    const float textH = kGlyph * scale;
+    RenderBannerText("GENERAL", (w - textW) * 0.5F, (h - textH) * 0.5F, scale,
                      windowWidth, windowHeight,
                      0.78F, 1.0F, 0.35F, alpha);
 }

@@ -1,0 +1,18 @@
+{
+  "id": "one-ring",
+  "index": 22,
+  "name": "One Ring",
+  "shader": "shaders/22_one_ring.frag",
+  "description": "A single thin ring breathing with the bass.",
+  "mood": [
+    "minimal",
+    "atmospheric"
+  ],
+  "recommendedBpmRange": [
+    90,
+    136
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 21,
+  "energyLevel": "low"
+}

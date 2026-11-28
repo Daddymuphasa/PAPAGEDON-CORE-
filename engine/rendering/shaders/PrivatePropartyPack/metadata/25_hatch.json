@@ -1,0 +1,18 @@
+{
+  "id": "hatch",
+  "index": 25,
+  "name": "Hatch",
+  "shader": "shaders/25_hatch.frag",
+  "description": "Diagonal hatch marks. Density stays fixed; brightness follows energy.",
+  "mood": [
+    "minimal",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    98,
+    142
+  ],
+  "recommendedTheme": "private-proparty",
+  "composition": 24,
+  "energyLevel": "medium"
+}
