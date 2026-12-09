@@ -91,6 +91,14 @@ bool Renderer::ConsumeGeneralExit() noexcept {
     return backend_ != nullptr && backend_->ConsumeGeneralExit();
 }
 
+bool Renderer::ConsumeGeneral3DEnter() noexcept {
+    return backend_ != nullptr && backend_->ConsumeGeneral3DEnter();
+}
+
+bool Renderer::ConsumeGeneral3DExit() noexcept {
+    return backend_ != nullptr && backend_->ConsumeGeneral3DExit();
+}
+
 bool Renderer::ConsumeDev3packRequest() noexcept {
     return backend_ != nullptr && backend_->ConsumeDev3packRequest();
 }

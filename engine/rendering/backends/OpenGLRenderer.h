@@ -40,6 +40,8 @@ public:
     [[nodiscard]] bool ConsumeBadmanRequest() noexcept override;
     [[nodiscard]] bool ConsumeGeneralEnter() noexcept override;
     [[nodiscard]] bool ConsumeGeneralExit() noexcept override;
+    [[nodiscard]] bool ConsumeGeneral3DEnter() noexcept override;
+    [[nodiscard]] bool ConsumeGeneral3DExit() noexcept override;
     [[nodiscard]] bool ConsumeDev3packRequest() noexcept override;
     [[nodiscard]] bool ConsumePropartyEnter() noexcept override;
     [[nodiscard]] bool ConsumePropartyExit() noexcept override;

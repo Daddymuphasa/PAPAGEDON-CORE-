@@ -63,7 +63,15 @@ int main() {
     Require(SceneAllowed(ShowMode::General, ShowMode::Open), "GENERAL hid the open library");
     Require(!SceneAllowed(ShowMode::General, ShowMode::Badman), "GENERAL admitted BADMAN");
     Require(!SceneAllowed(ShowMode::General, ShowMode::Proparty), "GENERAL admitted PRO-PARTY");
+    Require(SceneAllowed(ShowMode::General3D, ShowMode::General3D), "3D GENERAL hid its own scenes");
+    Require(SceneAllowed(ShowMode::Open, ShowMode::General3D), "Open mode lost 3D GENERAL");
+    Require(!SceneAllowed(ShowMode::General3D, ShowMode::Trance), "3D GENERAL admitted TRANCE");
+    Require(!SceneAllowed(ShowMode::General3D, ShowMode::Badman), "3D GENERAL admitted BADMAN");
+    Require(!SceneAllowed(ShowMode::General3D, ShowMode::Dev3pack), "3D GENERAL admitted DEV3PACK");
+    Require(!SceneAllowed(ShowMode::General3D, ShowMode::Proparty), "3D GENERAL admitted PRO-PARTY");
+    Require(!SceneAllowed(ShowMode::General3D, ShowMode::Open), "3D GENERAL admitted non-portfolio open scenes");
     Require(ShowModeForTheme("general") == ShowMode::General, "GENERAL theme id was not mapped");
+    Require(ShowModeForTheme("3d-general") == ShowMode::General3D, "3D GENERAL theme id was not mapped");
     Require(ShowModeForTheme("badman") == ShowMode::Badman, "BADMAN theme id changed");
     Require(GetPreset(PresetId::Aurora).pgx.feedback.dropClear == 0.0f,
             "existing presets gained drop-clear");
@@ -79,6 +87,8 @@ int main() {
     Require(themes.SetTheme("dev3pack"), "DEV3PACK fallback missing");
     Require(themes.SetTheme("private-proparty"), "PRIVATE PRO-PARTY fallback missing");
     Require(themes.SetTheme("general"), "GENERAL fallback missing");
+    Require(themes.SetTheme("3d-general"), "3D GENERAL fallback missing");
+    Require(themes.LoadTheme("themes/3d-general.json"), "3D GENERAL JSON failed");
     Require(themes.LoadTheme("engine/rendering/shaders/TranceExperiencePack/trance-theme.json"), "TRANCE JSON failed");
     Require(themes.CurrentTheme().motion < 0.65f, "TRANCE motion settings were ignored");
 

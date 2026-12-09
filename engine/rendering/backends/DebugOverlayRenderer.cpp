@@ -290,6 +290,7 @@ void DebugOverlayRenderer::RenderMenu(int windowWidth, int windowHeight, float a
         {" COLOUR", true},
         {"   T / T T   TRANCE / toggle title", false},
         {"   B / B B   GENERAL exit / title", false},
+        {"   G / G G   3D GENERAL exit / title", false},
         {"   D / D D   DEV3PACK / toggle title", false},
         {"   J / J J   PRO-PARTY exit / title", false},
         {"   F1 - F7   cyber / techno / industrial /", false},
@@ -511,6 +512,25 @@ void DebugOverlayRenderer::RenderGeneralWordmark(
     RenderBannerText("GENERAL", (w - textW) * 0.5F, (h - textH) * 0.5F, scale,
                      windowWidth, windowHeight,
                      0.78F, 1.0F, 0.35F, alpha);
+}
+
+void DebugOverlayRenderer::RenderGeneral3DWordmark(
+    int windowWidth, int windowHeight, float time, float alpha) {
+    if (!initialized_ || alpha <= 0.0F) {
+        return;
+    }
+    (void)time;
+    const float w = static_cast<float>(windowWidth);
+    const float h = static_cast<float>(windowHeight);
+    constexpr float kChars = 10.0F;
+    constexpr float kGlyph = 8.0F;
+    const float scale = std::max(1.0F, std::min(w / (kChars * kGlyph * 1.8F),
+                                                 h / (kGlyph * 6.0F)));
+    const float textW = kChars * kGlyph * scale;
+    const float textH = kGlyph * scale;
+    RenderBannerText("3D GENERAL", (w - textW) * 0.5F, (h - textH) * 0.5F, scale,
+                     windowWidth, windowHeight,
+                     0.20F, 0.92F, 1.0F, alpha);
 }
 
 void DebugOverlayRenderer::RenderToast(const char* text, int windowWidth, int windowHeight) {

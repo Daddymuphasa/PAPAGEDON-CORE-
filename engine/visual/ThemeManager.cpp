@@ -163,6 +163,15 @@ void ThemeManager::RegisterBuiltins() {
         t.noise = 0.22F; t.distortion = 0.90F; t.transitionSpeed = 8.0F;
         add(std::move(t));
     }
+    {
+        Theme t;
+        t.id = "3d-general"; t.name = "3D GENERAL";
+        t.palette.primary = Rgb(0x00E5FF); t.palette.secondary = Rgb(0x9945FF);
+        t.palette.accent = Rgb(0xFFE082); t.palette.background = Rgb(0x05060C);
+        t.glow = 0.68F; t.bloom = 0.62F; t.motion = 1.15F;
+        t.noise = 0.08F; t.distortion = 1.00F; t.transitionSpeed = 8.0F;
+        add(std::move(t));
+    }
     currentIndex_ = 0; // Cyberpunk
 }
 

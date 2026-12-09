@@ -74,6 +74,12 @@ public:
     /// True once when B leaves GENERAL.
     [[nodiscard]] virtual bool ConsumeGeneralExit() noexcept = 0;
 
+    /// True once when G enters 3D GENERAL.
+    [[nodiscard]] virtual bool ConsumeGeneral3DEnter() noexcept = 0;
+
+    /// True once when G leaves 3D GENERAL.
+    [[nodiscard]] virtual bool ConsumeGeneral3DExit() noexcept = 0;
+
     /// True once per D press — select the DEV3PACK show section.
     [[nodiscard]] virtual bool ConsumeDev3packRequest() noexcept = 0;
 

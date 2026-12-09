@@ -393,6 +393,31 @@ void Runtime::Update(const FrameDuration deltaTime) noexcept {
         }
     }
 
+    if (renderer_.ConsumeGeneral3DExit()) {
+        const std::string back = general3dReturnTheme_.empty()
+            ? std::string("cyberpunk") : general3dReturnTheme_;
+        general3dReturnTheme_.clear();
+        if (themeManager_.SetTheme(back)) {
+            autoDirector_.SetMode(ShowModeForTheme(themeManager_.CurrentId()));
+            logger_.INFO("Left 3D GENERAL.");
+        }
+    }
+
+    if (renderer_.ConsumeGeneral3DEnter()) {
+        if (themeManager_.CurrentId() != "3d-general") {
+            general3dReturnTheme_ = themeManager_.CurrentId();
+        }
+        memoryLock_ = false;
+        if (themeManager_.SetTheme("3d-general")) {
+            autoMode_ = true;
+            autoDirector_.SetMode(ShowMode::General3D);
+            logger_.INFO("Theme: " + themeManager_.CurrentTheme().name +
+                         " (portfolio 3D & generative scenes).");
+        } else {
+            logger_.INFO("3D GENERAL theme is unavailable; keeping the current palette.");
+        }
+    }
+
     if (renderer_.ConsumeDev3packRequest()) {
         memoryLock_ = false;
         if (themeManager_.SetTheme("dev3pack")) {

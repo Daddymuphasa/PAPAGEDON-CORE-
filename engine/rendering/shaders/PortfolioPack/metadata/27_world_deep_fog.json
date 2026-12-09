@@ -1,0 +1,19 @@
+{
+  "id": "world-deep-fog",
+  "index": 27,
+  "name": "World Deep Fog",
+  "shader": "shaders/27_world_deep_fog.frag",
+  "description": "Drifting interference fog with a warm bass core from PapagedonWorld.",
+  "mood": [
+    "atmospheric",
+    "dark"
+  ],
+  "recommendedBpmRange": [
+    85,
+    120
+  ],
+  "recommendedTheme": "3d-general",
+  "composition": 16,
+  "energyLevel": "low",
+  "source": "components/app/PapagedonWorld.tsx (look 2: Deep fog)"
+}

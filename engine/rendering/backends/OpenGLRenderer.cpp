@@ -864,6 +864,12 @@ public:
     bool showGeneralWordmark = false;
     double badmanWordmarkStart = 0.0;
     double generalWordmarkStart = 0.0;
+    bool general3dKeyWasPressed = false;
+    DeferredTap general3dTap;
+    bool pendingGeneral3DEnter = false;
+    bool pendingGeneral3DExit = false;
+    bool showGeneral3DWordmark = false;
+    double general3dWordmarkStart = 0.0;
     bool dev3packKeyWasPressed = false;
     DoubleTap dev3packTap;
     bool pendingDev3packRequest = false;
@@ -1089,6 +1095,7 @@ bool OpenGLRenderer::Initialize() {
                                  : packName == "BadmanExperiencePack" ? ShowMode::Badman
                                  : packName == "Dev3packPack" ? ShowMode::Dev3pack
                                  : packName == "PrivatePropartyPack" ? ShowMode::Proparty
+                                 : packName == "PortfolioPack" ? ShowMode::General3D
                                  : ShowMode::Open;
                     meta.portfolio = packName == "PortfolioPack";
                     const auto metaPath = packDir / "metadata" / (stem + ".json");
@@ -1135,7 +1142,7 @@ bool OpenGLRenderer::Initialize() {
             std::vector<int> rest;
             for (std::size_t i = 0; i < implementation_->shaderMeta.size(); ++i) {
                 const auto& meta = implementation_->shaderMeta[i];
-                if (meta.section != ShowMode::Open) continue;
+                if (meta.section != ShowMode::Open && !meta.portfolio) continue;
                 const int slot = static_cast<int>(i + 1);
                 if (meta.portfolio) implementation_->generalPlaylist.push_back(slot);
                 else rest.push_back(slot);
@@ -1554,13 +1561,14 @@ void OpenGLRenderer::ActivateSection(const ShowMode mode) {
     impl.showDev3packWordmark = mode == ShowMode::Dev3pack;
     impl.showPropartyWordmark = mode == ShowMode::Proparty;
     impl.showGeneralWordmark = mode == ShowMode::General;
+    impl.showGeneral3DWordmark = mode == ShowMode::General3D;
     if (mode == ShowMode::Open) return;
 
     impl.autoShader = true;
     impl.introActive = false;
     const double now = glfwGetTime();
     impl.tranceWordmarkStart = impl.badmanWordmarkStart = impl.dev3packWordmarkStart = now;
-    impl.propartyWordmarkStart = impl.generalWordmarkStart = now;
+    impl.propartyWordmarkStart = impl.generalWordmarkStart = impl.general3dWordmarkStart = now;
     impl.lastSwitchTime = now;
     impl.phraseBeats = 0;
     impl.pgxFeedbackPrimed = false;
@@ -1584,6 +1592,10 @@ void OpenGLRenderer::ActivateSection(const ShowMode mode) {
         opening = "";
         toast = "GENERAL - automatic scenes";
         label = "GENERAL";
+    } else if (mode == ShowMode::General3D) {
+        opening = "nano-hex";
+        toast = "3D GENERAL - portfolio scenes";
+        label = "3D GENERAL";
     }
 
     int target = 0;
@@ -2314,6 +2326,11 @@ void OpenGLRenderer::Render(
             width, height,
             static_cast<float>(currentTime - implementation_->generalWordmarkStart), 1.0f);
     }
+    if (implementation_->showGeneral3DWordmark) {
+        implementation_->debugOverlay.RenderGeneral3DWordmark(
+            width, height,
+            static_cast<float>(currentTime - implementation_->general3dWordmarkStart), 1.0f);
+    }
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
@@ -2356,8 +2373,10 @@ bool OpenGLRenderer::EndFrame() {
             implementation_->pendingDev3packRequest = false;
             implementation_->pendingPropartyEnter = false;
             implementation_->pendingGeneralEnter = false;
+            implementation_->pendingGeneral3DEnter = false;
             implementation_->propartyTap.Cancel();
             implementation_->generalTap.Cancel();
+            implementation_->general3dTap.Cancel();
             implementation_->sectionRequested = implementation_->section != ShowMode::Trance;
             implementation_->autoShader = true;
         }
@@ -2394,7 +2413,9 @@ bool OpenGLRenderer::EndFrame() {
             implementation_->pendingTranceRequest = false;
             implementation_->pendingDev3packRequest = false;
             implementation_->pendingPropartyEnter = false;
+            implementation_->pendingGeneral3DEnter = false;
             implementation_->propartyTap.Cancel();
+            implementation_->general3dTap.Cancel();
             implementation_->sectionRequested = true;
             implementation_->autoShader = true;
         }
@@ -2414,8 +2435,10 @@ bool OpenGLRenderer::EndFrame() {
             implementation_->pendingBadmanRequest = false;
             implementation_->pendingPropartyEnter = false;
             implementation_->pendingGeneralEnter = false;
+            implementation_->pendingGeneral3DEnter = false;
             implementation_->propartyTap.Cancel();
             implementation_->generalTap.Cancel();
+            implementation_->general3dTap.Cancel();
             implementation_->sectionRequested = implementation_->section != ShowMode::Dev3pack;
             implementation_->autoShader = true;
         }
@@ -2451,6 +2474,8 @@ bool OpenGLRenderer::EndFrame() {
             implementation_->pendingPropartyExit = false;
             implementation_->pendingGeneralEnter = false;
             implementation_->generalTap.Cancel();
+            implementation_->pendingGeneral3DEnter = false;
+            implementation_->general3dTap.Cancel();
             implementation_->pendingTranceRequest = false;
             implementation_->pendingBadmanRequest = false;
             implementation_->pendingDev3packRequest = false;
@@ -2459,6 +2484,46 @@ bool OpenGLRenderer::EndFrame() {
         }
     }
     implementation_->propartyKeyWasPressed = propartyIsPressed;
+
+    // 'G' enters 3D GENERAL immediately (all PORTFOLIO- shaders). While that
+    // section is current, a single press leaves only after the double-tap
+    // window, and a second press inside the window toggles the title.
+    const bool general3dIsPressed =
+        glfwGetKey(implementation_->window, GLFW_KEY_G) == GLFW_PRESS;
+    const bool general3dRising = general3dIsPressed && !implementation_->general3dKeyWasPressed;
+    if (implementation_->section == ShowMode::General3D) {
+        const DeferredTap::Kind tap =
+            implementation_->general3dTap.Advance(glfwGetTime(), general3dRising);
+        if (tap == DeferredTap::Kind::Double) {
+            implementation_->showGeneral3DWordmark = !implementation_->showGeneral3DWordmark;
+            implementation_->pendingGeneral3DExit = false;
+            std::fprintf(stderr, "[Show] 3D GENERAL title: %s\n",
+                         implementation_->showGeneral3DWordmark ? "on" : "off");
+        } else if (tap == DeferredTap::Kind::Single) {
+            implementation_->pendingGeneral3DExit = true;
+            implementation_->pendingGeneral3DEnter = false;
+            implementation_->sectionRequested = true;
+            implementation_->autoShader = false;
+            implementation_->showGeneral3DWordmark = false;
+            std::fprintf(stderr, "[Show] 3D GENERAL: off\n");
+        }
+    } else {
+        implementation_->general3dTap.Cancel();
+        if (general3dRising) {
+            implementation_->pendingGeneral3DEnter = true;
+            implementation_->pendingGeneral3DExit = false;
+            implementation_->pendingGeneralEnter = false;
+            implementation_->generalTap.Cancel();
+            implementation_->pendingPropartyEnter = false;
+            implementation_->propartyTap.Cancel();
+            implementation_->pendingTranceRequest = false;
+            implementation_->pendingBadmanRequest = false;
+            implementation_->pendingDev3packRequest = false;
+            implementation_->sectionRequested = true;
+            implementation_->autoShader = true;
+        }
+    }
+    implementation_->general3dKeyWasPressed = general3dIsPressed;
 
     // 'P' cycles the feedback-memory presets and leaves Auto-VJ.
     const bool memoryIsPressed =
@@ -2663,6 +2728,24 @@ bool OpenGLRenderer::ConsumeGeneralExit() noexcept {
     }
     const bool requested = implementation_->pendingGeneralExit;
     implementation_->pendingGeneralExit = false;
+    return requested;
+}
+
+bool OpenGLRenderer::ConsumeGeneral3DEnter() noexcept {
+    if (!implementation_) {
+        return false;
+    }
+    const bool requested = implementation_->pendingGeneral3DEnter;
+    implementation_->pendingGeneral3DEnter = false;
+    return requested;
+}
+
+bool OpenGLRenderer::ConsumeGeneral3DExit() noexcept {
+    if (!implementation_) {
+        return false;
+    }
+    const bool requested = implementation_->pendingGeneral3DExit;
+    implementation_->pendingGeneral3DExit = false;
     return requested;
 }
 

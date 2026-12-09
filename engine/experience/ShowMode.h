@@ -4,7 +4,7 @@
 
 namespace papagedon {
 
-enum class ShowMode { Open, Trance, Badman, Dev3pack, Proparty, General };
+enum class ShowMode { Open, Trance, Badman, Dev3pack, Proparty, General, General3D };
 
 constexpr ShowMode ShowModeForTheme(std::string_view id) noexcept {
     return id == "trance" ? ShowMode::Trance
@@ -12,6 +12,7 @@ constexpr ShowMode ShowModeForTheme(std::string_view id) noexcept {
          : id == "dev3pack" ? ShowMode::Dev3pack
          : id == "private-proparty" ? ShowMode::Proparty
          : id == "general" ? ShowMode::General
+         : id == "3d-general" ? ShowMode::General3D
          : ShowMode::Open;
 }
 

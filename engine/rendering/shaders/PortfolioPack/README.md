@@ -1,6 +1,6 @@
 # Portfolio pack
 
-Fullscreen ports of the generative visualizers in [Daddymuphasa/PORTFOLIO-](https://github.com/Daddymuphasa/PORTFOLIO-). They are tagged as open-library scenes, so with no section locked, auto-shader (**V**) can land on them at random along with the rest of the library. A locked section (Trance, Badman, DEV3PACK, PRIVATE PRO-PARTY) does not show them.
+Fullscreen ports of the generative visualizers in [Daddymuphasa/PORTFOLIO-](https://github.com/Daddymuphasa/PORTFOLIO-). They are arranged under the **3D GENERAL** section (activated with **G**). Auto-shader (**V**) in open mode can also land on them along with the rest of the library; pressing **G** locks the stage to 3D GENERAL and cycles exclusively through these 28 shaders.
 
 | Source | Port |
 |---|---|
@@ -28,6 +28,10 @@ Fullscreen ports of the generative visualizers in [Daddymuphasa/PORTFOLIO-](http
 | `immersive3d.ts` particleGalaxy | `22_particle_galaxy.frag` |
 | `immersive3d.ts` audioTerrain | `23_audio_terrain.frag` |
 | `immersive3d.ts` lightCathedral | `24_light_cathedral.frag` |
+| `components/app/PapagedonWorld.tsx` Pulse ring | `25_world_pulse_ring.frag` |
+| `components/app/PapagedonWorld.tsx` Tunnel grid | `26_world_tunnel_grid.frag` |
+| `components/app/PapagedonWorld.tsx` Deep fog | `27_world_deep_fog.frag` |
+| `components/app/PapagedonWorld.tsx` Bloom | `28_world_bloom.frag` |
 
 Not ported, and why:
 

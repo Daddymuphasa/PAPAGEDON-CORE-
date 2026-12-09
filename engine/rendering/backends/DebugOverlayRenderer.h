@@ -46,6 +46,8 @@ public:
     void RenderPropartyWordmark(int windowWidth, int windowHeight, float time, float alpha);
     /// Draws the GENERAL title card.
     void RenderGeneralWordmark(int windowWidth, int windowHeight, float time, float alpha);
+    /// Draws the 3D GENERAL title card.
+    void RenderGeneral3DWordmark(int windowWidth, int windowHeight, float time, float alpha);
 
     void Shutdown() noexcept;
 

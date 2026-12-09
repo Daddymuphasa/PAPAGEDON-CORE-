@@ -1,0 +1,19 @@
+{
+  "id": "world-bloom",
+  "index": 28,
+  "name": "World Bloom",
+  "shader": "shaders/28_world_bloom.frag",
+  "description": "An eight-petal rotating emerald bloom from PapagedonWorld.",
+  "mood": [
+    "hypnotic",
+    "cinematic"
+  ],
+  "recommendedBpmRange": [
+    105,
+    132
+  ],
+  "recommendedTheme": "3d-general",
+  "composition": 17,
+  "energyLevel": "medium",
+  "source": "components/app/PapagedonWorld.tsx (look 3: Bloom)"
+}

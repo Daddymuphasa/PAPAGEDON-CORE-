@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PAPAGEDON — Unified Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">P</div>
+          <div>
+            <div class="brand-title">PAPAGEDON</div>
+            <div class="brand-sub">CORE STUDIO</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary sections">
+          <button class="nav-item active" data-section="general" data-accent="lime">
+            <span class="nav-dot"></span>
+            <span class="nav-copy">
+              <strong>General App</strong>
+              <small>C++ PGX Engine</small>
+            </span>
+          </button>
+
+          <button class="nav-item" data-section="three" data-accent="cyan">
+            <span class="nav-dot"></span>
+            <span class="nav-copy">
+              <strong>3D Section</strong>
+              <small>Three.js World</small>
+            </span>
+          </button>
+
+          <button class="nav-item" data-section="customize" data-accent="violet">
+            <span class="nav-dot"></span>
+            <span class="nav-copy">
+              <strong>Customize</strong>
+              <small>Themes &amp; PGX</small>
+            </span>
+          </button>
+
+          <button class="nav-item" data-section="ai" data-accent="amber">
+            <span class="nav-dot"></span>
+            <span class="nav-copy">
+              <strong>AI Director</strong>
+              <small>Gemini API</small>
+            </span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="status-pill" id="player-pill">
+            <span class="pulse"></span>
+            <span id="player-pill-text">Player: Idle</span>
+          </div>
+          <div class="status-pill" id="ai-pill">
+            <span class="pulse"></span>
+            <span id="ai-pill-text">Gemini: Key needed</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <header class="topbar">
+          <div class="mode-badge" id="mode-badge">GENERAL APP · C++ PGX</div>
+          <div class="topbar-meta" id="topbar-meta">Ready</div>
+        </header>
+
+        <!-- SECTION 1: GENERAL APP -->
+        <section class="panel active" id="panel-general">
+          <div class="hero-card hero-general">
+            <div>
+              <span class="eyebrow">NATIVE REAL-TIME ENGINE</span>
+              <h1>General App (C++ PGX)</h1>
+              <p>
+                Launch and control the native OpenGL/PGX player (<code>papagedon-player.exe</code>)
+                with PRO-PARTY shaders, GENERAL mode, and AUX audio input.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btn-launch-player">Launch Player</button>
+              <button class="btn btn-danger" id="btn-stop-player" disabled>Stop Player</button>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="card">
+              <h3>Launch Options</h3>
+              <label class="field">
+                <span>CLI Arguments (optional)</span>
+                <input id="player-args" type="text" placeholder="e.g. --fullscreen or test.wav" />
+              </label>
+              <p class="hint" id="player-path-hint">Checking binary path...</p>
+            </div>
+
+            <div class="card">
+              <h3>Engine Console</h3>
+              <pre class="console" id="player-console">Waiting for player output...</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: 3D SECTION -->
+        <section class="panel" id="panel-three">
+          <div class="three-toolbar">
+            <div>
+              <span class="eyebrow">THREE.JS INTERACTIVE WORLD</span>
+              <h2>3D Section — 3D GENERAL</h2>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-secondary" id="btn-reload-3d">Reload 3D View</button>
+            </div>
+          </div>
+          <div class="three-frame-wrap">
+            <iframe id="three-frame" title="PAPAGEDON 3D GENERAL"></iframe>
+          </div>
+        </section>
+
+        <!-- SECTION 3: CUSTOMIZE -->
+        <section class="panel" id="panel-customize">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">VISUAL THEME &amp; MOTION</span>
+              <h1>Customize</h1>
+            </div>
+            <button class="btn btn-primary" id="btn-save-theme">Save Theme JSON</button>
+          </div>
+
+          <div class="grid-two">
+            <div class="card">
+              <label class="field">
+                <span>Load Existing Theme</span>
+                <select id="theme-select"></select>
+              </label>
+
+              <div class="grid-two compact">
+                <label class="field">
+                  <span>Theme ID</span>
+                  <input id="theme-id" type="text" value="custom-vibe" />
+                </label>
+                <label class="field">
+                  <span>Display Name</span>
+                  <input id="theme-name" type="text" value="CUSTOM VIBE" />
+                </label>
+              </div>
+
+              <div class="color-grid">
+                <label class="color-field">
+                  <span>Primary</span>
+                  <input id="col-primary" type="color" value="#00E5FF" />
+                </label>
+                <label class="color-field">
+                  <span>Secondary</span>
+                  <input id="col-secondary" type="color" value="#9945FF" />
+                </label>
+                <label class="color-field">
+                  <span>Accent</span>
+                  <input id="col-accent" type="color" value="#FFE082" />
+                </label>
+                <label class="color-field">
+                  <span>Background</span>
+                  <input id="col-background" type="color" value="#05060C" />
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>PGX &amp; Shader Parameters</h3>
+              <div class="slider-list">
+                <label class="slider-row">
+                  <span>Glow <b id="val-glow">0.68</b></span>
+                  <input id="rng-glow" type="range" min="0" max="1.5" step="0.02" value="0.68" />
+                </label>
+                <label class="slider-row">
+                  <span>Bloom <b id="val-bloom">0.62</b></span>
+                  <input id="rng-bloom" type="range" min="0" max="1.5" step="0.02" value="0.62" />
+                </label>
+                <label class="slider-row">
+                  <span>Motion <b id="val-motion">1.15</b></span>
+                  <input id="rng-motion" type="range" min="0.2" max="2.5" step="0.05" value="1.15" />
+                </label>
+                <label class="slider-row">
+                  <span>Noise <b id="val-noise">0.08</b></span>
+                  <input id="rng-noise" type="range" min="0" max="1" step="0.02" value="0.08" />
+                </label>
+                <label class="slider-row">
+                  <span>Distortion <b id="val-distortion">1.00</b></span>
+                  <input id="rng-distortion" type="range" min="0" max="2" step="0.05" value="1.00" />
+                </label>
+                <label class="slider-row">
+                  <span>Transition Speed <b id="val-transition">8</b></span>
+                  <input id="rng-transition" type="range" min="1" max="20" step="1" value="8" />
+                </label>
+              </div>
+              <div class="theme-preview" id="theme-preview">
+                <span>LIVE PALETTE PREVIEW</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: AI DIRECTOR -->
+        <section class="panel" id="panel-ai">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">GEMINI VISUAL DIRECTOR</span>
+              <h1>AI Integration</h1>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="card">
+              <h3>1. Gemini API Key</h3>
+              <div class="inline-form">
+                <input id="gemini-key" type="password" placeholder="Paste your GEMINI_API_KEY" />
+                <button class="btn btn-secondary" id="btn-save-key">Save Key</button>
+              </div>
+              <p class="hint">Stored locally in Electron userData; never exposed to the 3D webview.</p>
+
+              <h3 style="margin-top: 20px">2. Describe the Visual Vibe</h3>
+              <textarea
+                id="ai-prompt"
+                rows="4"
+                placeholder="e.g. Afro-futuristic neon Lagos night club with electric lime lasers, deep indigo fog, and fast beat motion"
+              ></textarea>
+              <div class="hero-actions" style="margin-top: 12px">
+                <button class="btn btn-primary" id="btn-ai-generate">Generate Theme with Gemini</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Generated Theme Output</h3>
+              <pre class="console" id="ai-output">No theme generated yet.</pre>
+              <div class="hero-actions" style="margin-top: 12px">
+                <button class="btn btn-secondary" id="btn-ai-apply" disabled>
+                  Load into Customizer &amp; Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

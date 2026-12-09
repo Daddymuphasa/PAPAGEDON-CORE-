@@ -1,0 +1,16 @@
+{
+  "id": "3d-general",
+  "name": "3D GENERAL",
+  "palette": {
+    "primary": "#00E5FF",
+    "secondary": "#9945FF",
+    "accent": "#FFE082",
+    "background": "#05060C"
+  },
+  "glow": 0.68,
+  "bloom": 0.62,
+  "motion": 1.15,
+  "noise": 0.08,
+  "distortion": 1.00,
+  "transitionSpeed": 8
+}

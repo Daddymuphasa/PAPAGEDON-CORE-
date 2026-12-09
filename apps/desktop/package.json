@@ -1,0 +1,65 @@
+{
+  "name": "papagedon-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PAPAGEDON Unified Desktop App — General C++ PGX Player, 3D General, Customizer & Gemini AI Director",
+  "main": "main.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.papagedon.desktop",
+    "productName": "PAPAGEDON",
+    "directories": {
+      "output": "../../dist-desktop"
+    },
+    "files": [
+      "main.mjs",
+      "preload.mjs",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../3d-general",
+        "to": "3d-general"
+      },
+      {
+        "from": "../../themes",
+        "to": "themes"
+      },
+      {
+        "from": "../../build/apps/player",
+        "to": "player",
+        "filter": [
+          "papagedon-player.exe",
+          "*.dll"
+        ]
+      },
+      {
+        "from": "../../engine/rendering/shaders",
+        "to": "shaders"
+      },
+      {
+        "from": "../../config",
+        "to": "config"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "world-pulse-ring",
+  "index": 25,
+  "name": "World Pulse Ring",
+  "shader": "shaders/25_world_pulse_ring.frag",
+  "description": "A bass-driven emerald pulse ring with radial rays from PapagedonWorld.",
+  "mood": [
+    "hypnotic",
+    "energetic"
+  ],
+  "recommendedBpmRange": [
+    110,
+    138
+  ],
+  "recommendedTheme": "3d-general",
+  "composition": 14,
+  "energyLevel": "medium",
+  "source": "components/app/PapagedonWorld.tsx (look 0: Pulse ring)"
+}

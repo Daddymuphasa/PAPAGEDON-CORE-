@@ -1,0 +1,19 @@
+{
+  "id": "world-tunnel-grid",
+  "index": 26,
+  "name": "World Tunnel Grid",
+  "shader": "shaders/26_world_tunnel_grid.frag",
+  "description": "Eight layered zooming grid planes from PapagedonWorld.",
+  "mood": [
+    "dark",
+    "minimal"
+  ],
+  "recommendedBpmRange": [
+    118,
+    142
+  ],
+  "recommendedTheme": "3d-general",
+  "composition": 15,
+  "energyLevel": "high",
+  "source": "components/app/PapagedonWorld.tsx (look 1: Tunnel grid)"
+}

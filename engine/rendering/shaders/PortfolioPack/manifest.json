@@ -3,8 +3,8 @@
   "volume": 1,
   "version": "1.0.0",
   "author": "PAPAGEDON",
-  "description": "Fullscreen ports of the generative visualizers in github.com/Daddymuphasa/PORTFOLIO-. Tagged Open so auto-shader can pick them during normal play.",
-  "recommendedTheme": "neon-rave",
+  "description": "Fullscreen ports of the generative visualizers in github.com/Daddymuphasa/PORTFOLIO-. Arranged under the 3D GENERAL section (G).",
+  "recommendedTheme": "3d-general",
   "glslVersion": "330 core",
   "shaders": [
     {
@@ -198,6 +198,38 @@
       "shader": "shaders/24_light_cathedral.frag",
       "energyLevel": "low",
       "source": "lib/vision/visualizers/immersive3d.ts lightCathedral"
+    },
+    {
+      "index": 25,
+      "id": "world-pulse-ring",
+      "name": "World Pulse Ring",
+      "shader": "shaders/25_world_pulse_ring.frag",
+      "energyLevel": "medium",
+      "source": "components/app/PapagedonWorld.tsx (look 0: Pulse ring)"
+    },
+    {
+      "index": 26,
+      "id": "world-tunnel-grid",
+      "name": "World Tunnel Grid",
+      "shader": "shaders/26_world_tunnel_grid.frag",
+      "energyLevel": "high",
+      "source": "components/app/PapagedonWorld.tsx (look 1: Tunnel grid)"
+    },
+    {
+      "index": 27,
+      "id": "world-deep-fog",
+      "name": "World Deep Fog",
+      "shader": "shaders/27_world_deep_fog.frag",
+      "energyLevel": "low",
+      "source": "components/app/PapagedonWorld.tsx (look 2: Deep fog)"
+    },
+    {
+      "index": 28,
+      "id": "world-bloom",
+      "name": "World Bloom",
+      "shader": "shaders/28_world_bloom.frag",
+      "energyLevel": "medium",
+      "source": "components/app/PapagedonWorld.tsx (look 3: Bloom)"
     }
   ]
 }
